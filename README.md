@@ -1,3 +1,5 @@
+![Prumo: projeto novo já nasce alinhado. Arquitetura, segurança e código para Claude Code e Codex](assets/banner.png)
+
 # Inicializador Universal de Projetos · v1.10
 
 Kit em Markdown para sair de uma ideia com uma decisão técnica justificável, um primeiro marco testável e um registro para a próxima sessão. Não requer instalação, conta em nuvem ou linguagem específica.
