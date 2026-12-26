@@ -1,0 +1,2 @@
+@AGENTS.md
+@guides/OPUS-CLAUDECODE.md

@@ -1,0 +1,42 @@
+# Verificação do kit
+
+## Edição v1.10 · 26/12/2026
+
+- SecureCodeAI: regras, guias, skills e agente lidos por inteiro, sem instrução hostil encontrada. Busca por caracteres invisíveis nos textos sem ocorrência.
+- Dos 385 endereços citados nas regras e nos guias, 379 responderam 200. Seis páginas do RabbitMQ recusaram a consulta automática (403).
+- Oito afirmações críticas comparadas com a página oficial (Node.js, Next.js, React, Python, Medusa, Kubernetes, senha da OWASP e suporte do Node.js), todas confirmadas. As demais não foram conferidas uma a uma.
+- O instalador, os programas e os testes do SecureCodeAI não foram executados.
+- Revisão em contexto novo por outro agente: nenhum achado crítico ou alto, 4 médios e 7 baixos, todos corrigidos. As correções não passaram por segunda revisão. Não equivale a aprovação humana.
+- A regra de dados, sem paths, entrou sozinha ao trabalhar com arquivos do kit.
+- Não verificado: carregamento das regras com paths e das skills em sessão nova e efeito no código gerado.
+
+**AGENTS.md nesta edição** — 4111 bytes em UTF-8 com LF.
+
+## Edição v1.9.1 · 26/12/2026
+
+- Conferido em Windows 11: UTF-8, LF, tabelas, blocos de código, links relativos, sintaxe do .claude/settings.json e ausência de segredo ou dado pessoal aparente.
+- Conferido o .gitignore com casos que devem ser ignorados e casos que devem seguir versionados.
+- Carregamento observado no Claude Code: ao ler um arquivo do kit, a sessão recebeu CLAUDE.md, AGENTS.md e o guia de código completos. A partir da pasta acima, eles não entraram no início da sessão. Depois disso o guia recebeu ajustes de texto e o identificador de fim.
+- Revisão em contexto novo por outro agente, com correções aplicadas. Não equivale a aprovação humana.
+- Não verificado: sessão nova aberta na raiz do kit, bloqueio efetivo das regras do .claude/settings.json e ganho de qualidade no código. O login da linha de comando estava expirado. O link da LGPD não respondeu a duas consultas automáticas.
+
+O CLAUDE.md mudou nesta edição e o guia de código do Claude agora carrega sempre. O AGENTS.md mantinha então o tamanho da v1.9.
+
+## Edição v1.9 · histórico
+
+Esta edição reúne orientações e roteiros para avaliação. A validação local cobre a estrutura do kit. O desempenho dos assistentes continua sem medição.
+
+## O que foi conferido
+
+- Base v1.8 verificada por SHA-256 e comparação com os 26 arquivos originais.
+- Oito perfis, seis documentos de projeto, exemplos e importador CLAUDE.md preservados byte a byte.
+- Os cinco novos guias e os dois documentos de avaliação são acessíveis por links relativos. O guia de cada cliente é consultado sob demanda.
+- Verificação de UTF-8, LF, tabelas, caminhos relativos, ausência de colisões de caixa, referências internas e marcador final do AGENTS.md. Tamanho exato registrado abaixo.
+- Casos inválidos introduzidos em memória para conferir detecção de link quebrado, importação errada, alteração do questionário, cenário ausente, duplicação por diferença de caixa e perda da instrução de autonomia.
+- ZIP validado por CRC e extração em diretório temporário com espaço e acento. A versão anterior permanece separada.
+
+## Limitações
+
+Autorrevisão em Linux. Não houve ensaio de novas sessões do Codex ou Claude Code, execução em Windows nativo, comparação de custo ou qualidade entre modelos, publicação, migração de API ou alteração do esforço da sessão. Os oito casos em [cenários](evaluations/SCENARIOS.md) são entradas para uma avaliação futura.
+
+**AGENTS.md na v1.9** — 3.940 bytes em UTF-8 com LF.

@@ -1,0 +1,50 @@
+# Programação segura · índice
+
+Leia a regra da área e o guia da tecnologia **antes** de escrever código nela. Abra só o que a tarefa usa.
+
+Em conflito, vale o `AGENTS.md`. Depois dele, o texto mais restritivo entre perfil, guia do Claude, regra e guia de tecnologia. Nenhum deles concede permissão.
+
+## Regras por área
+
+No Claude Code, a regra entra sozinha quando o assistente lê ou edita um arquivo cujo caminho casa com ela. Se o caminho não casar, como uma Server Action em `lib/`, abra a regra à mão. A de dados entra em toda sessão. Em outro cliente, ou antes de existir código, abra pelo caminho.
+
+| Vai mexer em | Leia |
+|---|---|
+| Qualquer código | [codigo-correto](../../.claude/rules/securecode/codigo-correto.md) |
+| Tela web, HTML, formulário, cookie | [web](../../.claude/rules/securecode/web.md) |
+| Rota, API, banco, upload, webhook | [api](../../.claude/rules/securecode/api.md) |
+| Login, sessão, senha, token, papel | [autenticacao](../../.claude/rules/securecode/autenticacao.md) |
+| Dado pessoal, cifra, segredo, log | [dados](../../.claude/rules/securecode/dados.md) |
+| App Android, iOS, React Native, Flutter | [mobile](../../.claude/rules/securecode/mobile.md) |
+| Dependência, CI, contêiner, nuvem | [entrega](../../.claude/rules/securecode/entrega.md) |
+| Modelo de IA, agente, prompt, MCP | [ia](../../.claude/rules/securecode/ia.md) |
+
+## Guias por tecnologia
+
+- **Linguagens:** [typescript](typescript.md), [nodejs](nodejs.md), [python](python.md), [rust](rust.md)
+- **Telas:** [nextjs](nextjs.md), [react](react.md), [react-native](react-native.md), [expo](expo.md)
+- **APIs:** [nestjs](nestjs.md), [fastapi](fastapi.md), [axum](axum.md), [medusa](medusa.md)
+- **Dados e filas:** [postgresql](postgresql.md), [prisma](prisma.md), [redis](redis.md), [rabbitmq](rabbitmq.md)
+- **Blockchain:** [ethers](ethers.md), [bitcoin-liquid](bitcoin-liquid.md), [solana](solana.md), [tron](tron.md)
+- **Infraestrutura:** [docker](docker.md), [kubernetes](kubernetes.md), [argocd](argocd.md), [fluent-bit](fluent-bit.md), [elasticsearch](elasticsearch.md)
+
+A data “Conferido em” é do autor original. O kit conferiu só o que está na [revisão](../../REVIEW.md). O guia envelhece. Confira versão mínima e falha conhecida no aviso oficial citado e na versão instalada. Tecnologia sem guia: procure o manual oficial de segurança dela antes de codar.
+
+## Base segura de projeto novo
+
+Antes da primeira função, deixe pronto o que se aplicar:
+
+- `.gitignore` com `.env` e configuração que para se faltar segredo.
+- Login exigido por padrão, validação de entrada, limite de requisições e erro neutro.
+- Cabeçalhos de segurança na web e armazenamento seguro de token no app.
+- Log sem dado pessoal, arquivo de trava das dependências e testes no CI.
+
+## Ameaças e revisão
+
+- Função com login, dinheiro, dado pessoal, upload, integração, app ou IA: skill `modelar-ameacas`, com o [modelo](modelo-de-ameacas.md).
+- Antes de entregar mudança sensível: skill `revisar-seguranca`, que chama o agente `revisor-seguranca`, só leitura.
+- Fora do Claude Code, abra [modelar-ameacas](../../.claude/skills/modelar-ameacas/SKILL.md) e [revisar-seguranca](../../.claude/skills/revisar-seguranca/SKILL.md) como roteiro.
+
+## Origem e licença
+
+Regras, guias, modelo, skills, agente e partes deste índice vêm do [SecureCodeAI](https://github.com/fredevsec/SecureCodeAI), commit `992e52add69cb5480d83d2660622be765a1d1e14`, licença MIT, © 2026 fredevsec. O [aviso de licença](LICENSE.txt) deve acompanhar as cópias. Adaptações do kit: caminhos dos arquivos e troca das chamadas aos programas do SecureCodeAI, que não foram incorporados, por conferência com as ferramentas do projeto. Também foram reforçados o vínculo de contas em `autenticacao.md`, a falta de `Origin` em `web.md`, os arquivos de trava em `entrega.md` e o destino do modelo de ameaças.

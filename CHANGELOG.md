@@ -1,0 +1,48 @@
+# Histórico de mudanças
+
+## v1.10 · 26/12/2026
+
+- [Programação segura](guides/securecode/README.md): oito regras por área em .claude/rules/securecode/ e guias de 25 tecnologias, do SecureCodeAI (MIT), commit fixado no índice.
+- Skills modelar-ameacas e revisar-seguranca e agente revisor-seguranca, só leitura, adaptados para usar as ferramentas do próprio projeto.
+- Os programas, ganchos, fluxo de CI, regras do Opengrep e a tradução do ASVS do SecureCodeAI não foram incorporados. Nada novo executa sozinho e o .claude/settings.json não mudou.
+- AGENTS.md aponta para o índice antes de escrever código e passa ao identificador IUP-110-FIM. O guia do Claude passa a OPUS-CC-2-FIM.
+- Preparado para repositório Git: instruções de cópia sem o histórico do kit e fim de linha LF também para .txt.
+- Para voltar, use a cópia intacta da v1.9.1 e preserve os documentos preenchidos no produto.
+
+## v1.9.1 · 26/12/2026
+
+- Novo [guia de código para o Claude Opus 5.6 no Claude Code](guides/OPUS-CLAUDECODE.md), com ciclo de mudança, arquitetura, código, segurança, testes e autonomia. O CLAUDE.md passa a importá-lo em toda sessão.
+- O .gitignore passa a excluir secrets/, CLAUDE.local.md e .claude/settings.local.json.
+- Novo .claude/settings.json, primeira configuração ativa do kit. Recusa a leitura de .env, chaves e secrets/ e pede confirmação para git push. Não libera nada. Vale só para o Claude Code. Para desativar, remova o arquivo.
+- AGENTS.md, perfis e modelos de docs/ sem alteração. O AGENTS.md continua identificado como v1.9. Para voltar, deixe só a linha do AGENTS.md no CLAUDE.md.
+
+## v1.9 · 24/12/2026
+
+- Cinco guias sob demanda para GPT-6.3 Astra no Codex, Claude Opus 5.6, esforço, contexto e escrita de pedidos.
+- O núcleo agora orienta a conferir premissas, recuperar falhas por métodos autorizados e preservar o escopo de revisões sem edição.
+- Oito casos sintéticos e um protocolo de comparação. [Validação estrutural](REVIEW.md) separada do desempenho dos modelos.
+- Permanecem intactos os oito perfis e o fluxo de descoberta da v1.8. Para voltar, use a cópia anterior e preserve as decisões preenchidas no produto.
+
+## v1.8 · 24/12/2026
+
+- A primeira etapa passa a ser a [descoberta](docs/DISCOVERY.md) com 15 temas. O assistente preenche dados disponíveis, mostra a lista e pergunta apenas lacunas relevantes em até um bloco.
+- A especificação aproveita as respostas. A arquitetura registra por superfície se convém adotar, dispensar ou adiar [Cloudflare](profiles/CLOUDFLARE.md).
+- Adicionados exemplo de conversa e testes documentais no pacote v1.8. Os sete perfis anteriores permanecem intactos.
+- Para migrar, trabalhe numa cópia e compare as instruções e os modelos. Reaproveite respostas existentes. A v1.7 permanece separada. Nenhuma integração é ativada pelo kit.
+
+## v1.7 · 24/12/2026
+
+### Migração
+
+O diretório extraído já é a base para duplicar. Os cinco modelos saíram de templates/docs/ e agora estão em docs/. Não aplique o ZIP por cima de um produto existente. Mantenha o mestre v1.6 fora da árvore de instruções ativa. Para voltar, use a cópia intacta anterior e preserve separadamente as decisões registradas depois da migração.
+
+### Mudanças em relação à v1.6
+
+- AGENTS.md concentra o percurso e as restrições. CLAUDE.md contém uma importação. Diagnóstico e referências ficam em guides/.
+- Especificação, pesquisa, arquitetura, plano e retomada compartilham três critérios, uma decisão e dois marcos. Os formulários distinguem proposta, observação, dispensa e lacuna.
+- Segurança básica continua em toda decisão. Os detalhes operacionais e sensíveis ficam separados de uma política pública de reporte.
+- Perfis novos de capacidade, IA, Pages e release complementam os de segurança, entrega e VPS. A revisão cobre permissões de PR, promoção, recuperação de dados e rollback de código separadamente.
+- Exemplos incluem automação local e cenários com dados pessoais, dinheiro, restrições físicas, rede intermitente e integração fiscal.
+- Atributos de Git mantêm Markdown com LF. Exclusões básicas reduzem inclusão acidental de alguns segredos. Nenhum workflow, pacote ou provedor foi ativado.
+
+O relatório original de testes da v1.7 permanece no respectivo pacote.

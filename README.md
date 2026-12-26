@@ -1,0 +1,46 @@
+# Inicializador Universal de Projetos · v1.10
+
+Kit em Markdown para sair de uma ideia com uma decisão técnica justificável, um primeiro marco testável e um registro para a próxima sessão. Não requer instalação, conta em nuvem ou linguagem específica.
+
+## Primeiro uso em dois minutos
+
+1. Para cada novo produto, crie uma cópia sem o histórico do kit e abra-a pela raiz. No GitHub, use “Use this template”, se o repositório estiver marcado como modelo, ou baixe o ZIP e extraia em um diretório vazio. Se duplicar uma pasta clonada, leve os arquivos ocultos, mas apague a pasta `.git` da cópia, para o produto não ser enviado ao repositório do kit.
+2. Confira o [carregamento de instruções](guides/CLIENTS.md). O [AGENTS.md](AGENTS.md) concentra as regras e o [CLAUDE.md](CLAUDE.md) importa esse arquivo e o [guia de código do Claude](guides/OPUS-CLAUDECODE.md). Não copie apenas o mestre se quiser usar os modelos.
+3. Envie o pedido abaixo na cópia. Inclua o que já souber. O assistente deve mostrar o [questionário de descoberta](docs/DISCOVERY.md) preenchido antes de propor arquitetura.
+
+> Leia AGENTS.md e inicialize este projeto. Quero [resultado observável] para [usuários] em [plataforma]. O fluxo principal é [jornada]. Restrições conhecidas incluem [dados, orçamento e prazo]. Comece pelo questionário, aproveite estas respostas e reúna somente as dúvidas relevantes em um bloco. Mostre as decisões pendentes antes de implementar. Não publique nada.
+
+4. Responda pelos números, inclusive com “não sei” ou “não se aplica”. Se não houver dúvidas relevantes, o trabalho segue direto. Veja um [exemplo de conversa](examples/DISCOVERY.md). Leia [SPEC](docs/SPEC.md) e [RESEARCH](docs/RESEARCH.md). Confira o que foi observado e o que ainda depende de prova. Siga para [ARCHITECTURE](docs/ARCHITECTURE.md), [PLAN](docs/PLAN.md) e [STATUS](docs/STATUS.md). Substitua exemplos, preserve os vínculos entre IDs e remova linhas sem uso. Em trabalho pequeno, uma frase por campo relevante basta.
+5. Para retomar, peça “Confira a base e o STATUS, reproduza o último resultado e avance no primeiro marco liberado do PLAN”. Registre no README do produto os comandos realmente testados e o contato de suporte. Preserve este índice se mantiver os perfis.
+
+## Ajustar o assistente quando necessário
+
+O fluxo de descoberta permanece o mesmo. Escolha o guia conforme a tarefa. Estes arquivos não instalam modelos nem ativam serviços.
+
+- **Cliente** — [GPT-6.3 Astra no Codex](guides/CODEX-ASTRA.md) ou [Claude Opus 5.6 no Claude Code](guides/OPUS-CLAUDECODE.md), que já carrega em toda sessão. Para ajuste fino e uso da API, veja [Claude Opus 5.6](guides/CLAUDE-OPUS.md).
+- **Programação segura** — [regras por área e guias de 25 tecnologias](guides/securecode/README.md). No Claude Code as regras entram conforme o arquivo em edição. Os guias o assistente abre pelo índice.
+- **Pedido** — [exemplos prontos](guides/PROMPTING.md), [contexto por tarefa](guides/CONTEXT.md) e [calibração do esforço](guides/REASONING.md).
+- **Avaliação** — [oito cenários sintéticos](evaluations/SCENARIOS.md) e [comparação controlada](evaluations/BENCHMARKS.md).
+
+## Escolha por necessidade
+
+Os perfis são roteiros, não configurações ativas. Registre as decisões nos documentos indicados. Se criar um documento separado, referencie-o na arquitetura para manter uma única versão do fato.
+
+| Sinal observado | Abrir | Onde guardar a decisão |
+|---|---|---|
+| Pico, mídia, fila, disponibilidade ou custos relevantes | [Capacidade](profiles/CAPACITY.md) | ARCHITECTURE ou docs/CAPACITY.md |
+| Contas, dados pessoais, pagamentos, múltiplas organizações | [Segurança e privacidade](profiles/SECURITY.md) | Resumo sanitizado na arquitetura e detalhes em local restrito |
+| Recuperação de conhecimento, modelos, agentes ou skills | [IA](profiles/AI.md) | ADR e plano de avaliação |
+| Integração contínua ou distribuição | [Entrega](profiles/DEPLOYMENT.md) | docs/DEPLOYMENT.md |
+| Decisão em todo projeto, inclusive offline | [Checklist Cloudflare](profiles/CLOUDFLARE.md) | ARCHITECTURE, por superfície e custo |
+| Landing page ou conteúdo estático | [Cloudflare Pages](profiles/PAGES.md) | Seção do destino na entrega |
+| Aplicação em servidor próprio | [VPS](profiles/VPS.md) | Seção do destino na entrega |
+| Publicação, distribuição interna ou recuperação | [Release e operação](profiles/RELEASE.md) | docs/RELEASE.md por versão |
+
+Para uma automação local, comece com arquivos fictícios e uma pasta temporária. Para um serviço, inclua contratos, capacidade e recuperação. Para uma aplicação móvel, valide dispositivos, permissões e distribuição. Consulte [casos por setor](examples/SCENARIOS.md) e um [exemplo preenchido](examples/LOCAL.md).
+
+## Manutenção e migração
+
+- As versões anteriores permanecem separadas. A partir da v1.7 os modelos ficam em docs/. Não sobreponha arquivos preenchidos. Compare as versões, preserve regras locais e adapte apenas lacunas em uma cópia autorizada.
+- Para usar Git, crie o repositório local na cópia do produto. Revise o que será versionado, incluindo arquivos ocultos. Não há workflows, remotos, segredos ou licença de distribuição predefinidos. A única configuração ativa é `.claude/settings.json`, que só restringe o Claude Code. Ela recusa a leitura de arquivos de segredo e pede confirmação para `git push`. A mesma pasta traz regras, duas skills e um agente revisor, que são textos de orientação. Confira se a pasta oculta `.claude` veio na cópia. O material de `guides/securecode/` e `.claude/` vindo do SecureCodeAI segue a [licença MIT](guides/securecode/LICENSE.txt). O titular deve decidir os direitos antes de distribuir.
+- [Mudanças](CHANGELOG.md) · [Revisão e evidências](REVIEW.md) · [Fontes oficiais](guides/SOURCES.md)
