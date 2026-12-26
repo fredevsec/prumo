@@ -7,6 +7,7 @@
 - Os programas, ganchos, fluxo de CI, regras do Opengrep e a tradução do ASVS do SecureCodeAI não foram incorporados. Nada novo executa sozinho e o .claude/settings.json não mudou.
 - AGENTS.md aponta para o índice antes de escrever código e passa ao identificador IUP-110-FIM. O guia do Claude passa a OPUS-CC-2-FIM.
 - Preparado para repositório Git: instruções de cópia sem o histórico do kit e fim de linha LF também para .txt.
+- Kit publicado sob a [licença MIT](LICENSE), com orientação para separar a licença do produto.
 - Para voltar, use a cópia intacta da v1.9.1 e preserve os documentos preenchidos no produto.
 
 ## v1.9.1 · 26/12/2026
