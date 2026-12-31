@@ -1,7 +1,7 @@
 ---
 paths:
-  - "**/{ai,ia,llm,agents,agentes,prompts,mcp,rag}/**/*"
-  - "**/*{prompt,llm,openai,anthropic,embedding}*"
+  - "**/{ai,Ai,AI,ia,Ia,IA,llm,Llm,LLM,agents,Agents,agentes,Agentes,prompts,Prompts,mcp,Mcp,MCP,rag,Rag,RAG}/**/*"
+  - "**/*{prompt,Prompt,llm,Llm,openai,Openai,anthropic,Anthropic,embedding,Embedding,LLM,OpenAI,openAI,OpenAi,openAi}*"
 ---
 # Recurso com modelo de IA
 

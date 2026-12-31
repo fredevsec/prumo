@@ -1,9 +1,9 @@
 ---
 paths:
-  - "**/*{auth,login,session,sessao,senha,password,token,jwt,oauth,permiss,role,papel}*"
-  - "**/{auth,autenticacao,middleware,guards,policies}/**/*"
-  - "**/{middleware,proxy}.{ts,js,mjs}"
-  - "**/{login,logout,signup,cadastro,session,sessions}/**/*"
+  - "**/*{auth,Auth,login,Login,session,Session,sessao,Sessao,senha,Senha,password,Password,token,Token,jwt,Jwt,oauth,Oauth,permiss,Permiss,role,Role,papel,Papel,JWT,OAuth}*"
+  - "**/{auth,Auth,autenticacao,Autenticacao,middleware,Middleware,guards,Guards,policies,Policies}/**/*"
+  - "**/{middleware,Middleware,proxy,Proxy}.{ts,js,mjs}"
+  - "**/{login,Login,logout,Logout,signup,Signup,signUp,SignUp,cadastro,Cadastro,session,Session,sessions,Sessions}/**/*"
 ---
 # Login, sessão e permissão
 

@@ -1,6 +1,6 @@
 # Fontes e decisões de revisão
 
-Consultas documentais em 24/12/2026 UTC. Estes links orientam a revisão da v1.7. Antes de implementar, confira a versão instalada, o plano e o ambiente reais. A seleção não certifica um fornecedor ou um produto.
+A base foi consultada em 24/12/2026 UTC, na v1.7, e continua em uso. As consultas seguintes estão nas seções de atualização. Antes de implementar, confira a versão instalada, o plano e o ambiente reais. A seleção não certifica um fornecedor ou um produto.
 
 ## Instruções e sistemas
 

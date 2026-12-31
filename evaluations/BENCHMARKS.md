@@ -7,7 +7,7 @@
 1. Selecione [cenários](SCENARIOS.md) e um comportamento observável. Exemplo para E02 — a resposta deve explicar por que cadastros não medem carga.
 2. A é o pedido atual. B altera uma única orientação. Exemplo para E02 — adicionar “Confira se a conclusão é sustentada pelas medições disponíveis”. Registre os dois textos e mantenha os demais arquivos iguais.
 3. Use sessões novas, cópias idênticas da entrada, mesma versão de cliente, modelo, esforço, ferramentas, permissões e orçamento. Registre diferenças inevitáveis. Alterne a ordem das variantes e repita quando possível.
-4. Para comparar a v1.8 completa com a v1.9, identifique o ensaio como comparação de pacotes. Uma diferença entre pacotes não isola o efeito de uma frase.
+4. Para comparar duas versões completas do kit, identifique o ensaio como comparação de pacotes. Uma diferença entre pacotes não isola o efeito de uma frase.
 5. Avalie as saídas sem revelar a variante ao revisor quando possível. Classifique cada critério como passou, falhou ou não verificado. Registre caso, horário, resposta e evidência sanitizada.
 
 | Caso | Variante | Rodada | Ambiente e esforço | Critérios e evidências | Tempo e custo observados | Resultado |

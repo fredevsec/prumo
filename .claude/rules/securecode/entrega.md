@@ -9,6 +9,8 @@ paths:
   - "**/{package-lock.json,pnpm-lock.yaml,yarn.lock,pubspec.yaml,pubspec.lock,Podfile,Podfile.lock}"
   - "**/{uv.lock,poetry.lock,Pipfile.lock,Cargo.lock,go.sum,composer.lock,Gemfile.lock}"
   - "**/*.{gradle,gradle.kts}"
+  - "**/*.{sh,bash,ps1,bat,cmd}"
+  - "**/Makefile"
 ---
 # Dependência, CI, contêiner e nuvem
 

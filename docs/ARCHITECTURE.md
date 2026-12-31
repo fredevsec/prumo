@@ -26,6 +26,8 @@ Estado [proposta, aceita ou substituída] · responsável [nome] · motivação 
 
 ## Controles mínimos
 
+Registre só o resumo, sem detalhe explorável. O modelo completo fica onde a skill `modelar-ameacas` indica.
+
 | Ativo e fronteira | Ameaça | Controle aplicado | Teste negativo | Risco residual e dono |
 |---|---|---|---|---|
 | [dado ou operação] | [evento] | [onde e como] | [AC-02] | [impacto] |

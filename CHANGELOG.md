@@ -1,5 +1,14 @@
 # Histórico de mudanças
 
+## v1.10.1 · 31/12/2026
+
+- A regra de API entra em todo arquivo .ts, .js, .kt e .rs, como webhook.ts na raiz de src. Os .tsx e .jsx continuam entrando só pela pasta. Antes dependia do nome ou da pasta. Código só de navegador ou de app Android nesses formatos também a recebe.
+- As regras de login e de IA reconhecem nomes com maiúscula, como AuthService.ts e LoginForm.tsx.
+- A regra de entrega entra em scripts de shell, PowerShell, lote e Makefile.
+- O guia do Claude e a skill modelar-ameacas passam a dizer o mesmo: docs/ARCHITECTURE.md recebe só o resumo das ameaças, sem detalhe explorável. O próprio modelo traz o aviso.
+- Referências a versões antigas corrigidas em evaluations/BENCHMARKS.md e guides/SOURCES.md.
+- AGENTS.md sem alteração, ainda identificado como v1.10. Para voltar, use o commit 9b01221.
+
 ## v1.10 · 26/12/2026
 
 - [Programação segura](guides/securecode/README.md): oito regras por área em .claude/rules/securecode/ e guias de 25 tecnologias, do SecureCodeAI (MIT), commit fixado no índice.

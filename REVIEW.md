@@ -1,5 +1,13 @@
 # Verificação do kit
 
+## Edição v1.10.1 · 31/12/2026
+
+- Caminhos das regras conferidos por simulação própria dos padrões, com casos que devem entrar e casos que não devem. Não foi o Claude Code em execução.
+- A documentação consultada não diz se paths diferencia maiúsculas. Por isso os nomes mais comuns das regras de login e de IA foram escritos nas duas formas. Outras grafias podem escapar.
+- Pela documentação, Read(.env) vale em qualquer subpasta e a exceção com ! é aceita. O bloqueio real ainda não foi testado.
+- Revisão em contexto novo por outro agente: nenhum achado crítico ou alto, 2 médios e 2 baixos, todos corrigidos. As correções não passaram por segunda revisão. Não equivale a aprovação humana.
+- Não verificado: carregamento em sessão nova e efeito no código gerado.
+
 ## Edição v1.10 · 26/12/2026
 
 - SecureCodeAI: regras, guias, skills e agente lidos por inteiro, sem instrução hostil encontrada. Busca por caracteres invisíveis nos textos sem ocorrência.

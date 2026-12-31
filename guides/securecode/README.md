@@ -6,7 +6,7 @@ Em conflito, vale o `AGENTS.md`. Depois dele, o texto mais restritivo entre perf
 
 ## Regras por área
 
-No Claude Code, a regra entra sozinha quando o assistente lê ou edita um arquivo cujo caminho casa com ela. Se o caminho não casar, como uma Server Action em `lib/`, abra a regra à mão. A de dados entra em toda sessão. Em outro cliente, ou antes de existir código, abra pelo caminho.
+No Claude Code, a regra entra sozinha quando o assistente lê ou edita um arquivo cujo caminho casa com ela. Se o caminho não casar, como uma Server Action dentro de um `.tsx`, abra a regra à mão. A de dados entra em toda sessão. Em outro cliente, ou antes de existir código, abra pelo caminho.
 
 | Vai mexer em | Leia |
 |---|---|
@@ -16,7 +16,7 @@ No Claude Code, a regra entra sozinha quando o assistente lê ou edita um arquiv
 | Login, sessão, senha, token, papel | [autenticacao](../../.claude/rules/securecode/autenticacao.md) |
 | Dado pessoal, cifra, segredo, log | [dados](../../.claude/rules/securecode/dados.md) |
 | App Android, iOS, React Native, Flutter | [mobile](../../.claude/rules/securecode/mobile.md) |
-| Dependência, CI, contêiner, nuvem | [entrega](../../.claude/rules/securecode/entrega.md) |
+| Dependência, CI, contêiner, nuvem, script de shell, Makefile | [entrega](../../.claude/rules/securecode/entrega.md) |
 | Modelo de IA, agente, prompt, MCP | [ia](../../.claude/rules/securecode/ia.md) |
 
 ## Guias por tecnologia
@@ -47,4 +47,4 @@ Antes da primeira função, deixe pronto o que se aplicar:
 
 ## Origem e licença
 
-Regras, guias, modelo, skills, agente e partes deste índice vêm do [SecureCodeAI](https://github.com/fredevsec/SecureCodeAI), commit `992e52add69cb5480d83d2660622be765a1d1e14`, licença MIT, © 2026 fredevsec. O [aviso de licença](LICENSE.txt) deve acompanhar as cópias. Adaptações do kit: caminhos dos arquivos e troca das chamadas aos programas do SecureCodeAI, que não foram incorporados, por conferência com as ferramentas do projeto. Também foram reforçados o vínculo de contas em `autenticacao.md`, a falta de `Origin` em `web.md`, os arquivos de trava em `entrega.md` e o destino do modelo de ameaças.
+Regras, guias, modelo, skills, agente e partes deste índice vêm do [SecureCodeAI](https://github.com/fredevsec/SecureCodeAI), commit `992e52add69cb5480d83d2660622be765a1d1e14`, licença MIT, © 2026 fredevsec. O [aviso de licença](LICENSE.txt) deve acompanhar as cópias. Adaptações do kit: caminhos dos arquivos e troca das chamadas aos programas do SecureCodeAI, que não foram incorporados, por conferência com as ferramentas do projeto. Também foram reforçados o vínculo de contas em `autenticacao.md`, a falta de `Origin` em `web.md`, os arquivos de trava em `entrega.md`, os caminhos (`paths`) de `api.md`, `autenticacao.md`, `entrega.md` e `ia.md` e o destino do modelo de ameaças.
