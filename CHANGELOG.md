@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## v1.12 · 01/01/2027
+
+- Oito guias novos em guides/securecode/: Go, Kotlin com Ktor, Swift, Objective-C, Ruby com Rails, C e C++, Lua e Solidity. Escritos para o kit a partir de documentação oficial.
+- A regra de código correto passa a entrar em arquivos C, C++, Objective-C, Lua e Solidity. A de API entra em Lua. A de entrega reconhece os arquivos de dependência dessas linguagens.
+- Índice de programação segura e README atualizados para 37 tecnologias.
+- AGENTS.md e travas sem alteração. Para voltar, use o commit 4dc64ce.
+
 ## v1.11 · 31/12/2026
 
 - Quatro guias novos em guides/securecode/: PHP, Java com Spring Boot, SQL (MySQL, SQL Server, Oracle e SQLite) e Dart com Flutter. Escritos para o kit a partir de documentação oficial, com a fonte em cada item.

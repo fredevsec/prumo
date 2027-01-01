@@ -1,5 +1,14 @@
 # Verificação do kit
 
+## Edição v1.12 · 01/01/2027
+
+- Guias de Go, Kotlin, Swift, Objective-C, Ruby, C e C++, Lua e Solidity: 231 endereços citados, todos responderam 200.
+- Revisão técnica por outros dois agentes: 1 achado alto, 8 médios e 6 baixos, todos corrigidos. As correções não passaram por segunda revisão. O alto era o limite de instruções em Lua, que não vale para código compilado pelo JIT do LuaJIT.
+- Exemplos executados: C (GCC 16.2, também com AddressSanitizer e UBSan), Swift 6.4.4, Lua 5.1 e 5.5. Entradas inválidas foram recusadas. Go compilado, com os casos de recusa executados e sem banco. Ruby 4.0 só carregado, sem Rails.
+- Kotlin 2.5.0 e Solidity 0.8.30 só compilados, com substitutos no lugar do Ktor e da OpenZeppelin. Objective-C não compilado, por depender do macOS.
+- Caminhos das regras: 22 casos sem falha e nenhuma regressão contra a v1.11, por simulação dos padrões. Não testado em sessão real do Claude Code.
+- Não verificado: efeito no código gerado.
+
 ## Edição v1.11 · 31/12/2026
 
 - Guias de PHP, Java, SQL e Dart: os 124 endereços citados responderam 200. As versões do PHP e do Spring Boot, as linhas do MySQL e do SQLite e três avisos de segurança foram comparados com a fonte uma segunda vez.

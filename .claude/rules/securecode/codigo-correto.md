@@ -1,6 +1,6 @@
 ---
 paths:
-  - "**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,vue,svelte,astro,py,rs,go,java,kt,kts,swift,dart,cs,php,rb}"
+  - "**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,vue,svelte,astro,py,rs,go,java,kt,kts,swift,dart,cs,php,rb,c,h,cc,cpp,cxx,hh,hpp,hxx,m,mm,lua,sol}"
 ---
 # Código correto
 

@@ -11,6 +11,8 @@ paths:
   - "**/*.{gradle,gradle.kts}"
   - "**/*.{sh,bash,ps1,bat,cmd}"
   - "**/Makefile"
+  - "**/{CMakeLists.txt,conanfile.txt,conanfile.py,vcpkg.json,Package.swift,Package.resolved,foundry.toml,luarocks.lock}"
+  - "**/*.{rockspec,gemspec,versions.toml}"
 ---
 # Dependência, CI, contêiner e nuvem
 

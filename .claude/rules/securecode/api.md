@@ -1,7 +1,7 @@
 ---
 paths:
   - "**/{api,routes,rotas,controllers,handlers,server,servidor,backend,functions,services,graphql,db,models}/**/*"
-  - "**/*.{ts,mts,cts,js,mjs,cjs,py,php,go,rb,cs,java,kt,rs,sql,prisma,graphql}"
+  - "**/*.{ts,mts,cts,js,mjs,cjs,py,php,go,rb,cs,java,kt,rs,lua,sql,prisma,graphql}"
   - "**/{firestore,storage}.rules"
   - "**/database.rules.json"
 ---
