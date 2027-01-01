@@ -1,5 +1,14 @@
 # Verificação do kit
 
+## Edição v1.11 · 31/12/2026
+
+- Guias de PHP, Java, SQL e Dart: os 124 endereços citados responderam 200. As versões do PHP e do Spring Boot, as linhas do MySQL e do SQLite e três avisos de segurança foram comparados com a fonte uma segunda vez.
+- Revisão técnica por outro agente: 1 achado alto, 4 médios e 2 baixos, todos corrigidos. As correções não passaram por segunda revisão. O alto era uma proteção de XML que não existe no Java 17 e no 21. Um ensaio no JDK 21 confirmou a falha e que disallow-doctype-decl recusa o arquivo.
+- Exemplo de Java compilado no JDK 21. No SQLite, testados chave estrangeira desligada, CHECK com NULL e NOT IN com NULL.
+- Exemplos de PHP, T-SQL e Dart não executados, por falta das ferramentas na máquina.
+- Teste em sessão nova do Claude Code, com a v1.10.1 ligada a um projeto real: instruções, regra de dados, skills e agente presentes, regras com paths carregadas ao abrir arquivos e leitura de um .env fictício recusada. Não testados git push, chaves, secrets/ e Codex.
+- Não verificado: efeito no código gerado.
+
 ## Edição v1.10.1 · 31/12/2026
 
 - Caminhos das regras conferidos por simulação própria dos padrões, com casos que devem entrar e casos que não devem. Não foi o Claude Code em execução.

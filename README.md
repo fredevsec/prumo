@@ -1,6 +1,6 @@
 ![Prumo: projeto novo já nasce alinhado. Arquitetura, segurança e código para Claude Code e Codex](assets/banner.png)
 
-# Inicializador Universal de Projetos · v1.10.1
+# Inicializador Universal de Projetos · v1.11
 
 Kit em Markdown para sair de uma ideia com uma decisão técnica justificável, um primeiro marco testável e um registro para a próxima sessão. Não requer instalação, conta em nuvem ou linguagem específica.
 
@@ -20,7 +20,7 @@ Kit em Markdown para sair de uma ideia com uma decisão técnica justificável, 
 O fluxo de descoberta permanece o mesmo. Escolha o guia conforme a tarefa. Estes arquivos não instalam modelos nem ativam serviços.
 
 - **Cliente** — [GPT-6.3 Astra no Codex](guides/CODEX-ASTRA.md) ou [Claude Opus 5.6 no Claude Code](guides/OPUS-CLAUDECODE.md), que já carrega em toda sessão. Para ajuste fino e uso da API, veja [Claude Opus 5.6](guides/CLAUDE-OPUS.md).
-- **Programação segura** — [regras por área e guias de 25 tecnologias](guides/securecode/README.md). No Claude Code as regras entram conforme o arquivo em edição. Os guias o assistente abre pelo índice.
+- **Programação segura** — [regras por área e guias de 29 tecnologias](guides/securecode/README.md). No Claude Code as regras entram conforme o arquivo em edição. Os guias o assistente abre pelo índice.
 - **Pedido** — [exemplos prontos](guides/PROMPTING.md), [contexto por tarefa](guides/CONTEXT.md) e [calibração do esforço](guides/REASONING.md).
 - **Avaliação** — [oito cenários sintéticos](evaluations/SCENARIOS.md) e [comparação controlada](evaluations/BENCHMARKS.md).
 

@@ -1,5 +1,11 @@
 # Histórico de mudanças
 
+## v1.11 · 31/12/2026
+
+- Quatro guias novos em guides/securecode/: PHP, Java com Spring Boot, SQL (MySQL, SQL Server, Oracle e SQLite) e Dart com Flutter. Escritos para o kit a partir de documentação oficial, com a fonte em cada item.
+- Índice de programação segura e README atualizados para 29 tecnologias.
+- AGENTS.md, regras por área e travas sem alteração. Para voltar, use o commit 3cd8cd7.
+
 ## v1.10.1 · 31/12/2026
 
 - A regra de API entra em todo arquivo .ts, .js, .kt e .rs, como webhook.ts na raiz de src. Os .tsx e .jsx continuam entrando só pela pasta. Antes dependia do nome ou da pasta. Código só de navegador ou de app Android nesses formatos também a recebe.
