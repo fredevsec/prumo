@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<!--
+Decisões deste exemplo (seção 1 de guides/UX-UI.md)
+Quem e onde: encarregada da noite, no celular, andando pela garagem.
+Pergunta: vai faltar carro na saída da manhã? Ação: escolher o que a oficina conserta primeiro.
+Peça principal: sobra e falta em volta do zero, porque a conta é essa. A escala para em 10 para a folga não esconder a falta.
+Letra: estreita e técnica, para o número do carro ser lido de longe como na lataria.
+Cor: petróleo é a pintura da frota desta empresa fictícia. Vermelho só marca falta.
+Densidade: alta na lista, porque ela é usada toda noite.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Saída da manhã · Garagem Leste</title>
+<link rel="stylesheet" href="painel.css">
+<script src="painel.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#parados">Ir para os carros parados</a>
+<header class="faixa">
+  <p class="garagem">Garagem Leste</p>
+  <p id="lido">Lido às 22h40</p>
+</header>
+<main>
+  <section class="resposta" aria-labelledby="titulo">
+    <h1 id="titulo" tabindex="-1">Saída da manhã</h1>
+    <p id="explica"></p>
+  </section>
+
+  <div class="dupla">
+    <section aria-labelledby="t-saldo">
+      <h2 id="t-saldo">Sobra e falta de carro, das 5h45 às 7h</h2>
+      <table class="saldo">
+        <caption class="oculto">Saldo acumulado de carros em cada horário de saída</caption>
+        <thead><tr><th scope="col">Saída</th><th scope="col" class="n">Escalados</th><th scope="col" class="n">Prontos</th><th scope="col">Saldo</th></tr></thead>
+        <tbody id="saldo"></tbody>
+      </table>
+      <p class="menor">As barras param em 10. O número é sempre o valor inteiro.</p>
+    </section>
+    <section aria-labelledby="t-prior">
+      <h2 id="t-prior">O que fecha a conta</h2>
+      <p id="equipes"></p>
+      <ol id="prior"></ol>
+    </section>
+  </div>
+
+  <section id="parados" aria-labelledby="t-parados" tabindex="-1">
+    <h2 id="t-parados">Carros parados</h2>
+    <form class="filtros" role="search" aria-label="Filtrar carros parados">
+      <label>Carro ou defeito <input id="busca" type="search" autocomplete="off" maxlength="40"></label>
+      <label>Setor <select id="setor"><option value="">Todos</option></select></label>
+      <label>Ordem <select id="ordem"></select></label>
+      <label class="caixa"><input id="atrasa" type="checkbox"> Só os que perdem saída com falta</label>
+      <p id="conta" role="status"></p>
+    </form>
+    <div id="lista">
+      <table class="carros" role="table">
+        <caption class="oculto">Carros parados na oficina. Os títulos com botão mudam a ordem.</caption>
+        <thead role="rowgroup"><tr id="cab" role="row"></tr></thead>
+        <tbody id="corpo" role="rowgroup"></tbody>
+      </table>
+    </div>
+    <div id="aviso" hidden></div>
+  </section>
+  <p class="nota">Dados fictícios, feitos para este exemplo.</p>
+</main>
+<p id="feito" class="oculto" role="status"></p>
+</body>
+</html>

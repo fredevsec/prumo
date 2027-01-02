@@ -20,6 +20,9 @@ Leia apenas o material da etapa atual. Esta é a fonte de regras compartilhadas.
 ## Execução e julgamento
 
 - Antes de escrever código, leia em [guides/securecode/README.md](guides/securecode/README.md) quais regras de área e guias de tecnologia se aplicam e abra só esses.
+- Para código novo ou refatoração, leia também o guia da linguagem em [guides/codigo/README.md](guides/codigo/README.md). Construção bem estruturada e segurança valem juntas.
+- Se o projeto usa versão mais nova que a do guia, ou se ele pode estar velho, confira com `python scripts/conferir_guias.py --so <tecnologia>` e leia as notas oficiais antes de codar. Siga a [atualização dos guias](.claude/skills/atualizar-guias/SKILL.md).
+- Antes de criar ou refazer tela ou painel, leia [guides/UX-UI.md](guides/UX-UI.md).
 - Confira sugestões contra evidências. Corrija o que estiver errado e explique decisões relevantes. Em tarefas longas, comunique o plano e mudanças de direção.
 - Se um método falhar, tente outra abordagem autorizada. Conclua as partes independentes e relate os limites. Não troque o resultado pedido sem consultar o usuário.
 - Para ajustar instruções, consulte só o guia pertinente no índice do README.md. Preserve o esforço escolhido pelo usuário ou cliente.

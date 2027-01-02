@@ -7,7 +7,7 @@ paths:
 
 Base: OWASP Top 10:2025, ASVS 5.0 (V1, V3, V5, V7).
 
-Projeto React Native ou Expo: siga também `.claude/rules/securecode/mobile.md`.
+Projeto React Native ou Expo: siga também `.claude/rules/securecode/mobile.md`. Web Crypto ou pedido e resposta cifrados: leia `guides/securecode/criptografia-web.md`.
 
 ## XSS
 - Deixe o framework escapar. Para texto, use `textContent`.

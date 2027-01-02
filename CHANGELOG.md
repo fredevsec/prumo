@@ -1,5 +1,18 @@
 # Histórico de mudanças
 
+## v1.14 · 02/01/2027
+
+- Guia novo de login na prática: cookie ou JWT, cancelamento e troca de chave, renovação com detecção de roubo, passkey e segundo fator.
+- Guia novo de criptografia na web: escolha da camada, TLS, Web Crypto e pedido e resposta cifrados com JWE.
+- Exemplos em Node.js e Python testados contra ataques. As regras de login, web e API apontam para os guias.
+- Guia novo de telas e painéis em guides/UX-UI.md, com painel de exemplo em examples/painel/ e regra que entra em arquivos de tela e estilo.
+- Pasta nova guides/codigo/ sobre construir bem: princípios, React, TypeScript, Node.js, Python, Go, Rust, Java, Kotlin, C#, PHP, Ruby, Swift, Dart, Objective-C, C e C++, Lua, SQL e Solidity.
+- Exemplo novo em examples/painel-react/, com React 19.3, TypeScript, Vite e 34 testes. node_modules e dist entram no .gitignore.
+- Atualização pelas fontes oficiais: scripts/conferir_guias.py compara cada guia com a versão atual, guides/fontes.json guarda as fontes e a skill atualizar-guias traz o roteiro. Só lê, e a pessoa aprova a mudança. Substitui a data fixa de revisão trimestral.
+- Onze guias de segurança atualizados pelas fontes oficiais: Argo CD 3.6, Fluent Bit 5.2, Redis 8.12, RabbitMQ 4.4, Elasticsearch 9.6, PostgreSQL 19, Python 3.15, TypeScript 7.1, FastAPI 0.170, Prisma 8 e React Native 0.89.
+- Construção bem estruturada e segurança declaradas como os dois pilares no README.
+- AGENTS.md ganha três linhas: guia de telas, guia da linguagem e conferência de versão. Travas sem alteração. Para voltar, use o commit 5c58f74.
+
 ## v1.13 · 01/01/2027
 
 - Guia novo de C# com ASP.NET Core em guides/securecode/, escrito para o kit a partir de documentação oficial.

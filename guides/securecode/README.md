@@ -21,6 +21,7 @@ No Claude Code, a regra entra sozinha quando o assistente lê ou edita um arquiv
 
 ## Guias por tecnologia
 
+- **Temas:** [autenticacao-pratica](autenticacao-pratica.md) para cookie, JWT, renovação e passkey, [criptografia-web](criptografia-web.md) para Web Crypto e pedido e resposta cifrados
 - **Linguagens:** [typescript](typescript.md), [nodejs](nodejs.md), [python](python.md), [rust](rust.md), [php](php.md), [java](java.md) com Spring Boot, [csharp](csharp.md) com ASP.NET Core, [dart](dart.md) com Flutter, [go](go.md), [kotlin](kotlin.md) com Ktor, [swift](swift.md), [objective-c](objective-c.md), [ruby](ruby.md) com Rails, [c-cpp](c-cpp.md), [lua](lua.md), [solidity](solidity.md)
 - **Telas:** [nextjs](nextjs.md), [react](react.md), [react-native](react-native.md), [expo](expo.md)
 - **APIs:** [nestjs](nestjs.md), [fastapi](fastapi.md), [axum](axum.md), [medusa](medusa.md)
@@ -28,7 +29,7 @@ No Claude Code, a regra entra sozinha quando o assistente lê ou edita um arquiv
 - **Blockchain:** [ethers](ethers.md), [bitcoin-liquid](bitcoin-liquid.md), [solana](solana.md), [tron](tron.md)
 - **Infraestrutura:** [docker](docker.md), [kubernetes](kubernetes.md), [argocd](argocd.md), [fluent-bit](fluent-bit.md), [elasticsearch](elasticsearch.md)
 
-A data “Conferido em” é do autor original, exceto nos treze guias escritos para o kit, listados em Origem e licença. O kit conferiu só o que está na [revisão](../../REVIEW.md). O guia envelhece: o kit revê os guias a cada três meses, com a próxima revisão em 01/04/2027. Confira versão mínima e falha conhecida no aviso oficial citado e na versão instalada. Tecnologia sem guia: procure o manual oficial de segurança dela antes de codar.
+A data “Conferido em” é do autor original, exceto nos quinze guias escritos para o kit, listados em Origem e licença. O kit conferiu só o que está na [revisão](../../REVIEW.md). O guia envelhece: `python scripts/conferir_guias.py` mostra os que ficaram para trás ou passaram de 90 dias, e a skill `atualizar-guias` diz como revisar. Confira versão mínima e falha conhecida no aviso oficial citado e na versão instalada. Tecnologia sem guia: procure o manual oficial de segurança dela antes de codar.
 
 ## Base segura de projeto novo
 
@@ -47,4 +48,4 @@ Antes da primeira função, deixe pronto o que se aplicar:
 
 ## Origem e licença
 
-Regras, guias, modelo, skills, agente e partes deste índice vêm do [SecureCodeAI](https://github.com/fredevsec/SecureCodeAI), commit `992e52add69cb5480d83d2660622be765a1d1e14`, licença MIT, © 2026 fredevsec. O [aviso de licença](LICENSE.txt) deve acompanhar as cópias. Os guias php, java, csharp, sql, dart, go, kotlin, swift, objective-c, ruby, c-cpp, lua e solidity não vêm dele. São do próprio kit, sob a [licença do kit](https://github.com/fredevsec/prumo/blob/main/LICENSE). Adaptações do kit: caminhos dos arquivos e troca das chamadas aos programas do SecureCodeAI, que não foram incorporados, por conferência com as ferramentas do projeto. Também foram reforçados o vínculo de contas em `autenticacao.md`, a falta de `Origin` em `web.md`, os arquivos de trava em `entrega.md`, os caminhos (`paths`) de `api.md`, `autenticacao.md`, `codigo-correto.md`, `entrega.md`, `ia.md` e `web.md` e o destino do modelo de ameaças.
+Regras, guias, modelo, skills, agente e partes deste índice vêm do [SecureCodeAI](https://github.com/fredevsec/SecureCodeAI), commit `992e52add69cb5480d83d2660622be765a1d1e14`, licença MIT, © 2026 fredevsec. O [aviso de licença](LICENSE.txt) deve acompanhar as cópias. Os guias autenticacao-pratica, criptografia-web, php, java, csharp, sql, dart, go, kotlin, swift, objective-c, ruby, c-cpp, lua e solidity não vêm dele. São do próprio kit, sob a [licença do kit](https://github.com/fredevsec/prumo/blob/main/LICENSE). Adaptações do kit: caminhos dos arquivos e troca das chamadas aos programas do SecureCodeAI, que não foram incorporados, por conferência com as ferramentas do projeto. Também foram reforçados o vínculo de contas e a indicação do guia em `autenticacao.md`, a falta de `Origin` e a indicação do guia em `web.md`, a indicação do guia em `api.md`, os arquivos de trava em `entrega.md`, os caminhos (`paths`) de `api.md`, `autenticacao.md`, `codigo-correto.md`, `entrega.md`, `ia.md` e `web.md` e o destino do modelo de ameaças.

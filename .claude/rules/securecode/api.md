@@ -9,6 +9,8 @@ paths:
 
 Base: OWASP API Security Top 10 2023, Top 10:2025, ASVS 5.0 (V1, V2, V4, V5, V8).
 
+Pedido ou resposta cifrados além do HTTPS: leia `guides/securecode/criptografia-web.md`.
+
 ## Permissão, em toda rota
 - Login e permissão exigidos por padrão no roteador. Rota pública é exceção escrita e justificada.
 - **Dono do registro (API1):** a consulta já filtra por quem pediu: `WHERE id = ? AND usuario_id = ?`. O identificador do usuário vem da sessão, nunca do corpo ou da URL.

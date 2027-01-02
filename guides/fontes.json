@@ -1,0 +1,371 @@
+{
+  "validade_dias": 90,
+  "tecnologias": {
+    "react": {
+      "tipo": "npm",
+      "nome": "react",
+      "guias": {
+        "securecode/react.md": "19",
+        "codigo/react.md": "19.3"
+      },
+      "notas": "https://react.dev/versions",
+      "seguranca": "https://react.dev/blog"
+    },
+    "typescript": {
+      "tipo": "npm",
+      "nome": "typescript",
+      "guias": {
+        "securecode/typescript.md": "7.1",
+        "codigo/typescript.md": "7"
+      },
+      "notas": "https://www.typescriptlang.org/docs/handbook/release-notes/overview.html",
+      "seguranca": "https://github.com/microsoft/TypeScript/security/advisories"
+    },
+    "nodejs": {
+      "tipo": "node",
+      "guias": {
+        "securecode/nodejs.md": "26",
+        "codigo/nodejs.md": "26",
+        "securecode/docker.md": "26"
+      },
+      "notas": "https://nodejs.org/en/blog/release",
+      "seguranca": "https://nodejs.org/en/blog/vulnerability"
+    },
+    "python": {
+      "tipo": "python",
+      "guias": {
+        "securecode/python.md": "3.15",
+        "codigo/python.md": "3.15"
+      },
+      "notas": "https://docs.python.org/3/whatsnew/index.html",
+      "seguranca": "https://www.python.org/dev/security/"
+    },
+    "go": {
+      "tipo": "go",
+      "guias": {
+        "securecode/go.md": "1.27",
+        "codigo/go.md": "1.27"
+      },
+      "notas": "https://go.dev/doc/devel/release",
+      "seguranca": "https://pkg.go.dev/vuln/"
+    },
+    "rust": {
+      "tipo": "github",
+      "nome": "rust-lang/rust",
+      "guias": {
+        "securecode/rust.md": "1.101",
+        "codigo/rust.md": "1.101"
+      },
+      "notas": "https://doc.rust-lang.org/releases.html",
+      "seguranca": "https://rustsec.org/advisories/"
+    },
+    "java": {
+      "tipo": "java",
+      "guias": {
+        "securecode/java.md": "25",
+        "codigo/java.md": "25"
+      },
+      "notas": "https://openjdk.org/projects/jdk/",
+      "seguranca": "https://openjdk.org/groups/vulnerability/advisories/"
+    },
+    "kotlin": {
+      "tipo": "github",
+      "nome": "JetBrains/kotlin",
+      "guias": {
+        "securecode/kotlin.md": "2.5",
+        "codigo/kotlin.md": "2.5"
+      },
+      "notas": "https://kotlinlang.org/docs/releases.html",
+      "seguranca": "https://github.com/JetBrains/kotlin/security/advisories"
+    },
+    "csharp": {
+      "tipo": "dotnet",
+      "guias": {
+        "securecode/csharp.md": "11",
+        "codigo/csharp.md": "11"
+      },
+      "notas": "https://learn.microsoft.com/en-us/dotnet/core/whats-new/",
+      "seguranca": "https://github.com/dotnet/announcements/issues"
+    },
+    "php": {
+      "tipo": "php",
+      "guias": {
+        "securecode/php.md": "8.6",
+        "codigo/php.md": "8.6"
+      },
+      "notas": "https://www.php.net/ChangeLog-8.php",
+      "seguranca": "https://github.com/php/php-src/security/advisories"
+    },
+    "ruby": {
+      "tipo": "ruby",
+      "guias": {
+        "securecode/ruby.md": "4.1",
+        "codigo/ruby.md": "4.1"
+      },
+      "notas": "https://www.ruby-lang.org/en/news/",
+      "seguranca": "https://www.ruby-lang.org/en/security/"
+    },
+    "swift": {
+      "tipo": "swift",
+      "guias": {
+        "securecode/swift.md": "6.4",
+        "codigo/swift.md": "6.4"
+      },
+      "notas": "https://github.com/swiftlang/swift/blob/main/CHANGELOG.md",
+      "seguranca": "https://github.com/swiftlang/swift/security/advisories"
+    },
+    "dart": {
+      "tipo": "dart",
+      "guias": {
+        "securecode/dart.md": "3.14",
+        "codigo/dart.md": "3"
+      },
+      "notas": "https://dart.dev/resources/whats-new",
+      "seguranca": "https://github.com/dart-lang/sdk/security/advisories"
+    },
+    "objective-c": {
+      "tipo": "manual",
+      "guias": {
+        "securecode/objective-c.md": "Xcode 27",
+        "codigo/objective-c.md": "Xcode"
+      },
+      "notas": "https://developer.apple.com/documentation/xcode-release-notes",
+      "seguranca": "https://support.apple.com/en-us/100100"
+    },
+    "lua": {
+      "tipo": "lua",
+      "guias": {
+        "securecode/lua.md": "5.5",
+        "codigo/lua.md": "5.5"
+      },
+      "notas": "https://www.lua.org/versions.html",
+      "seguranca": "https://www.lua.org/bugs.html"
+    },
+    "solidity": {
+      "tipo": "solidity",
+      "guias": {
+        "securecode/solidity.md": "0.9",
+        "codigo/solidity.md": "0.9"
+      },
+      "notas": "https://docs.soliditylang.org/en/latest/",
+      "seguranca": "https://docs.soliditylang.org/en/latest/bugs.html"
+    },
+    "postgresql": {
+      "tipo": "postgresql",
+      "guias": {
+        "securecode/postgresql.md": "19",
+        "codigo/sql.md": "19"
+      },
+      "notas": "https://www.postgresql.org/docs/release/",
+      "seguranca": "https://www.postgresql.org/support/security/"
+    },
+    "sql": {
+      "tipo": "manual",
+      "guias": {
+        "securecode/sql.md": "vários"
+      },
+      "notas": "https://dev.mysql.com/doc/relnotes/mysql/9.7/en/",
+      "seguranca": "https://www.oracle.com/security-alerts/"
+    },
+    "nextjs": {
+      "tipo": "npm",
+      "nome": "next",
+      "guias": {
+        "securecode/nextjs.md": "16"
+      },
+      "notas": "https://nextjs.org/blog",
+      "seguranca": "https://github.com/vercel/next.js/security/advisories"
+    },
+    "react-native": {
+      "tipo": "npm",
+      "nome": "react-native",
+      "guias": {
+        "securecode/react-native.md": "0.89"
+      },
+      "notas": "https://reactnative.dev/blog",
+      "seguranca": "https://github.com/facebook/react-native/security/advisories"
+    },
+    "expo": {
+      "tipo": "npm",
+      "nome": "expo",
+      "guias": {
+        "securecode/expo.md": "58"
+      },
+      "notas": "https://expo.dev/changelog",
+      "seguranca": "https://github.com/expo/expo/security/advisories"
+    },
+    "nestjs": {
+      "tipo": "npm",
+      "nome": "@nestjs/core",
+      "guias": {
+        "securecode/nestjs.md": "12"
+      },
+      "notas": "https://github.com/nestjs/nest/releases",
+      "seguranca": "https://github.com/nestjs/nest/security/advisories"
+    },
+    "medusa": {
+      "tipo": "npm",
+      "nome": "@medusajs/medusa",
+      "guias": {
+        "securecode/medusa.md": "2.25"
+      },
+      "notas": "https://github.com/medusajs/medusa/releases",
+      "seguranca": "https://github.com/medusajs/medusa/security/advisories"
+    },
+    "prisma": {
+      "tipo": "npm",
+      "nome": "prisma",
+      "guias": {
+        "securecode/prisma.md": "8"
+      },
+      "notas": "https://github.com/prisma/prisma/releases",
+      "seguranca": "https://github.com/prisma/prisma/security/advisories"
+    },
+    "ethers": {
+      "tipo": "npm",
+      "nome": "ethers",
+      "guias": {
+        "securecode/ethers.md": "6"
+      },
+      "notas": "https://github.com/ethers-io/ethers.js/releases",
+      "seguranca": "https://github.com/ethers-io/ethers.js/security/advisories"
+    },
+    "bitcoin-liquid": {
+      "tipo": "npm",
+      "nome": "bitcoinjs-lib",
+      "guias": {
+        "securecode/bitcoin-liquid.md": "7"
+      },
+      "notas": "https://github.com/bitcoinjs/bitcoinjs-lib/releases",
+      "seguranca": "https://github.com/bitcoinjs/bitcoinjs-lib/security/advisories"
+    },
+    "solana": {
+      "tipo": "npm",
+      "nome": "@solana/kit",
+      "guias": {
+        "securecode/solana.md": "8"
+      },
+      "notas": "https://github.com/anza-xyz/kit/releases",
+      "seguranca": "https://github.com/anza-xyz/kit/security/advisories"
+    },
+    "tron": {
+      "tipo": "npm",
+      "nome": "tronweb",
+      "guias": {
+        "securecode/tron.md": "6"
+      },
+      "notas": "https://github.com/tronprotocol/tronweb/releases",
+      "seguranca": "https://github.com/tronprotocol/tronweb/security/advisories"
+    },
+    "jose": {
+      "tipo": "npm",
+      "nome": "jose",
+      "guias": {
+        "securecode/autenticacao-pratica.md": "6",
+        "securecode/criptografia-web.md": "6"
+      },
+      "notas": "https://github.com/panva/jose/releases",
+      "seguranca": "https://github.com/panva/jose/security/advisories"
+    },
+    "fastapi": {
+      "tipo": "pypi",
+      "nome": "fastapi",
+      "guias": {
+        "securecode/fastapi.md": "0.170"
+      },
+      "notas": "https://fastapi.tiangolo.com/release-notes/",
+      "seguranca": "https://github.com/fastapi/fastapi/security/advisories"
+    },
+    "axum": {
+      "tipo": "crates",
+      "nome": "axum",
+      "guias": {
+        "securecode/axum.md": "0.8"
+      },
+      "notas": "https://github.com/tokio-rs/axum/releases",
+      "seguranca": "https://github.com/tokio-rs/axum/security/advisories"
+    },
+    "kubernetes": {
+      "tipo": "kubernetes",
+      "guias": {
+        "securecode/kubernetes.md": "1.38"
+      },
+      "notas": "https://kubernetes.io/releases/",
+      "seguranca": "https://kubernetes.io/docs/reference/issues-security/official-cve-feed/"
+    },
+    "redis": {
+      "tipo": "github",
+      "nome": "redis/redis",
+      "guias": {
+        "securecode/redis.md": "8.12"
+      },
+      "notas": "https://github.com/redis/redis/releases",
+      "seguranca": "https://github.com/redis/redis/security/advisories"
+    },
+    "rabbitmq": {
+      "tipo": "github",
+      "nome": "rabbitmq/rabbitmq-server",
+      "guias": {
+        "securecode/rabbitmq.md": "4.4"
+      },
+      "notas": "https://www.rabbitmq.com/release-information",
+      "seguranca": "https://github.com/rabbitmq/rabbitmq-server/security/advisories"
+    },
+    "argocd": {
+      "tipo": "github",
+      "nome": "argoproj/argo-cd",
+      "guias": {
+        "securecode/argocd.md": "3.6"
+      },
+      "notas": "https://github.com/argoproj/argo-cd/releases",
+      "seguranca": "https://github.com/argoproj/argo-cd/security/advisories"
+    },
+    "fluent-bit": {
+      "tipo": "github",
+      "nome": "fluent/fluent-bit",
+      "guias": {
+        "securecode/fluent-bit.md": "5.2"
+      },
+      "notas": "https://fluentbit.io/announcements/",
+      "seguranca": "https://github.com/fluent/fluent-bit/security/advisories"
+    },
+    "elasticsearch": {
+      "tipo": "github",
+      "nome": "elastic/elasticsearch",
+      "guias": {
+        "securecode/elasticsearch.md": "9.6"
+      },
+      "notas": "https://www.elastic.co/docs/release-notes/elasticsearch",
+      "seguranca": "https://discuss.elastic.co/c/announcements/security-announcements/31"
+    },
+    "interface": {
+      "tipo": "manual",
+      "guias": {
+        "UX-UI.md": "WCAG 2.2"
+      },
+      "notas": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/",
+      "seguranca": "https://cheatsheetseries.owasp.org/"
+    },
+    "clang": {
+      "tipo": "github",
+      "nome": "llvm/llvm-project",
+      "rotulo": "Clang",
+      "guias": {
+        "securecode/c-cpp.md": "23",
+        "codigo/c-cpp.md": "23"
+      },
+      "notas": "https://releases.llvm.org/",
+      "seguranca": "https://github.com/llvm/llvm-project/security/advisories"
+    },
+    "gcc": {
+      "tipo": "gcc",
+      "rotulo": "GCC",
+      "guias": {
+        "securecode/c-cpp.md": "16",
+        "codigo/c-cpp.md": "16"
+      },
+      "notas": "https://gcc.gnu.org/releases.html",
+      "seguranca": "https://gcc.gnu.org/bugs/"
+    }
+  }
+}

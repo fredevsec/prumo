@@ -1,5 +1,23 @@
 # Verificação do kit
 
+## Edição v1.14 · 02/01/2027
+
+- Guias de login na prática e criptografia na web: 32 endereços citados, todos responderam 200.
+- Revisão adversária por outro agente, com provas próprias: nenhum achado alto, 3 médios e 9 baixos, todos corrigidos. Os médios eram limites que o guia não contava: quem vê o cookie faz pedido próprio, a query string ficava fora da cifra e o vazamento da chave privada abre também as respostas. As correções foram testadas de novo, mas não passaram por segunda revisão.
+- Exemplos executados no Node.js 26 com jose 6.3.1 e no Python 3.13 com PyJWT 2.13. Foram recusados tokens falsos, vencidos ou de outro tipo, pedidos adulterados, repetidos ou de outra pessoa e respostas trocadas.
+- Renovação com 8 processos ao mesmo tempo sobre SQLite: só um renovou e a sessão foi encerrada.
+- Pedido, resposta e registro cifrados testados também num navegador Chromium, em localhost.
+- Guia de telas e painéis: 24 endereços citados, todos responderam 200. O painel de exemplo foi aberto no Chromium em 320, 375, 768 e 1280px, nos estados normal, carregando, vazio e erro. Sem rolagem lateral, texto cortado nem erro no console. Menor contraste de texto medido: 6,54 para 1, em claro e escuro.
+- Revisão do guia e do painel por outro agente: nenhum achado alto, 6 médios e 8 baixos, todos corrigidos e testados de novo, sem segunda revisão. Os médios mostraram a falta quase invisível no celular, a tabela abrindo por quem não era problema e a ordenação ausente em tela estreita.
+- Não verificado no painel: leitor de tela, Safari, Firefox, aparelho real, pessoas usando e o efeito do guia em telas geradas.
+- Guias de construção: 18 guias com exemplo. Executados com teste de recusa em Node.js 26, Python 3.13 e 3.15, Go 1.26 e 1.27, Rust 1.100 e 1.101, Java 21 e 27, Kotlin 2.5, .NET 10 e 11, PHP 8.3, Ruby 3.4 e 4.0, Swift 6.4, Dart 3.9, GCC 16 e Clang 23 com sanitizadores, Lua 5.4 e 5.5, PostgreSQL 19 em PGlite e Solidity 0.8.39 e 0.9.0. Objective-C só teve sintaxe e tipos conferidos.
+- Painel em React: 34 testes, análise com tipos, build e instalação do zero, sem vulnerabilidade conhecida. Sete defeitos postos de propósito foram pegos pelos testes. Aberto no Chromium a 320, 375 e 1280px, sem rolagem lateral.
+- Revisão dos guias e do painel por outro agente: 1 achado alto, 10 médios e 13 baixos, todos corrigidos e testados de novo, sem segunda revisão. O alto: dois cliques seguidos no mesmo carro podiam deixar a tela diferente do servidor.
+- Verificador de versões: 23 testes, incluindo desvio para outro site, resposta gigante, cortada ou gotejada, versão falsa e mapa adulterado. Vinte e um defeitos postos de propósito foram pegos. Revisão por outro agente: 3 achados altos, 8 médios e 5 baixos, todos corrigidos e testados, sem segunda revisão. Os altos: resposta malformada derrubava o relatório, resposta cortada podia virar falso em dia, e dois guias de linhas encerradas constavam como atuais. Só rodou em Python 3.13 no Windows. Na rodada de 02/01/2027 consultou todas as fontes e apontou 11 guias de segurança atrasados, atualizados no mesmo dia: Argo CD 3.6, Fluent Bit 5.2, Redis 8.12, RabbitMQ 4.4, Elasticsearch 9.6, PostgreSQL 19, Python 3.15, TypeScript 7.1, FastAPI 0.170, Prisma 8 e React Native 0.89
+- Os 11 guias: rodaram os exemplos de PostgreSQL 19, TypeScript 7.1, React Native (só a função), FastAPI (na 0.168, porque a 0.170 tinha 2 dias) e Python (na 3.13). Redis, RabbitMQ e Elasticsearch passaram só na conferência de tipos. Argo CD e Fluent Bit, só no formato do YAML. O Prisma 8 não foi executado, por ter 11 dias. Revisão por outro agente: nenhum achado alto, 7 médios e 12 baixos, todos corrigidos, sem segunda revisão
+- Não verificado nos guias de construção: fila do SQL entre duas conexões, PHP 8.4 a 8.6, Ruby 4.1, Dart acima da 3.9 e o efeito no código gerado.
+- Não verificado: Redis, outros navegadores, servidor atrás de CDN, passkey, DPoP e SAML, que estão só em texto. Também não o efeito no código gerado.
+
 ## Edição v1.13 · 01/01/2027
 
 - Guia de C#: 45 endereços citados, todos responderam 200. Versões e avisos comparados com os dados de lançamento da Microsoft.

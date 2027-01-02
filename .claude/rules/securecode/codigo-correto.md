@@ -6,6 +6,8 @@ paths:
 
 Conferido em 26/12/2026. Base: medidas de qualidade CISQ (CWE-1128) e documentação do ESLint, do typescript-eslint e do Ruff. Código confuso esconde falha, e erro engolido vira brecha.
 
+Código novo ou refatoração: leia antes `guides/codigo/README.md` e o guia da linguagem.
+
 ## Erro e recurso
 - Todo erro tem destino: trate, repasse ou registre. `catch` vazio e `except: pass` escondem a falha ([CWE-1069](https://cwe.mitre.org/data/definitions/1069.html)). Capture o tipo que você sabe tratar, não tudo. Em permissão, validação e dinheiro, registrar não basta: recuse.
 - Nada de `return`, `break`, `continue` ou `throw` dentro de `finally`: apaga o erro e o retorno original ([ESLint](https://eslint.org/docs/latest/rules/no-unsafe-finally)).

@@ -9,7 +9,7 @@ paths:
 
 Base: ASVS 5.0 (V6 a V10), MASVS-AUTH.
 
-Prefira um provedor ou biblioteca conhecida. Escrever login do zero é a última opção.
+Prefira um provedor ou biblioteca conhecida. Escrever login do zero é a última opção. Escolha entre cookie e JWT, renovação, passkey e exemplos testados: `guides/securecode/autenticacao-pratica.md`.
 
 ## Senha
 - Argon2id (19 MiB, 2 passadas, 1 linha, ou mais forte). Sem Argon2id: scrypt com N=2^17, r=8, p=1, informado no código, porque o padrão da biblioteca pode ser mais fraco. Bcrypt só em sistema legado, custo 10 ou mais, recusando senha acima de 72 bytes em vez de cortar.

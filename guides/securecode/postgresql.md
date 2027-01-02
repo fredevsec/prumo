@@ -1,6 +1,6 @@
 # PostgreSQL
 
-Conferido em 24/12/2026, para as versões 15 a 18.
+Conferido em 02/01/2027, para as versões 15 a 19. A 14 acabou em 12/11/2026.
 
 ## Faça
 - Use papéis separados: um dono das tabelas para migração e outro para a aplicação, sem `SUPERUSER` nem `BYPASSRLS`. Superusuário e `BYPASSRLS` sempre furam a RLS ([doc](https://www.postgresql.org/docs/current/ddl-rowsecurity.html)).
@@ -12,7 +12,7 @@ Conferido em 24/12/2026, para as versões 15 a 18.
 - Em view sobre tabela com RLS, use `WITH (security_invoker = true)`. O padrão aplica as políticas do dono da view ([doc](https://www.postgresql.org/docs/current/sql-createview.html)).
 - Conecte com `sslmode=verify-full` e `sslrootcert`. Some `channel_binding=require` e `require_auth=scram-sha-256` se o cliente usa libpq ([doc](https://www.postgresql.org/docs/current/libpq-connect.html)).
 - Use `scram-sha-256` no `pg_hba.conf` e em `password_encryption`. Senha antiga em MD5 só muda quando é trocada ([doc](https://www.postgresql.org/docs/current/auth-password.html)).
-- Aplique toda correção menor. Várias falhas de 2026 dão execução de código a quem já tem login ([lista](https://www.postgresql.org/support/security/)).
+- Aplique toda correção menor: no mínimo 18.7, 17.12, 16.16 ou 15.20. Na 19, use a mais nova, que em 02/01/2027 ainda é a 19.0. Várias falhas de 2026 dão execução de código a quem já tem login ([lista](https://www.postgresql.org/support/security/)).
 
 ## Não faça
 - `sslmode=prefer` (o padrão) ou `require`: não conferem o nome do servidor ([doc](https://www.postgresql.org/docs/current/libpq-ssl.html)).
@@ -39,6 +39,10 @@ Sem o tenant definido, a consulta dá erro: falha fechada. Em conexão reusada, 
 - 16: `CREATEROLE` passa a exigir `ADMIN OPTION`. Chegam `require_auth` e `sslrootcert=system`, que já obriga `verify-full` ([notas](https://www.postgresql.org/docs/release/16.0/)).
 - 17: manutenção (`REINDEX`, `VACUUM`, `REFRESH`) roda com `search_path` seguro. Função usada em índice de expressão precisa fixar o seu ([notas](https://www.postgresql.org/docs/release/17.0/)).
 - 18: senha MD5 gera aviso e vai sair. Coluna gerada é virtual por padrão. Violação de `RESTRICT` devolve `23001`, não `23503`. Gatilho `AFTER` roda com o papel de quando o evento entrou na fila ([notas](https://www.postgresql.org/docs/18/release-18.html)).
+- 19: acaba o login por RADIUS, e cada login com senha MD5 gera aviso. Troque por SCRAM antes de subir ([notas](https://www.postgresql.org/docs/19/release-19.html)).
+- 19: `pg_read_all_data` e `pg_write_all_data` passam a alcançar objetos grandes. Revise quem tem esses papéis ([notas](https://www.postgresql.org/docs/19/release-19.html)).
+- 19: `standard_conforming_strings` fica sempre ligado. Texto montado à mão com `\'` para de funcionar. Use parâmetro ([notas](https://www.postgresql.org/docs/19/release-19.html)).
+- 19: avisa 7 dias antes de a senha do papel vencer, em `password_expiration_warning_threshold` ([notas](https://www.postgresql.org/docs/19/release-19.html)).
 
 ## Manual oficial
 - [Falhas conhecidas](https://www.postgresql.org/support/security/) e [prazo de suporte](https://www.postgresql.org/support/versioning/)
