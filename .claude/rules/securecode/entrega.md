@@ -12,7 +12,8 @@ paths:
   - "**/*.{sh,bash,ps1,bat,cmd}"
   - "**/Makefile"
   - "**/{CMakeLists.txt,conanfile.txt,conanfile.py,vcpkg.json,Package.swift,Package.resolved,foundry.toml,luarocks.lock}"
-  - "**/*.{rockspec,gemspec,versions.toml}"
+  - "**/*.{rockspec,gemspec,versions.toml,csproj}"
+  - "**/{packages.lock.json,Directory.Packages.props,Directory.Build.props,global.json,nuget.config,NuGet.config,NuGet.Config}"
 ---
 # Dependência, CI, contêiner e nuvem
 

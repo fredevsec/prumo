@@ -1,5 +1,14 @@
 # Verificação do kit
 
+## Edição v1.13 · 01/01/2027
+
+- Guia de C#: 45 endereços citados, todos responderam 200. Versões e avisos comparados com os dados de lançamento da Microsoft.
+- Revisão técnica por outro agente: 1 achado alto, 3 médios e 6 baixos, todos corrigidos e conferidos pelo mesmo agente numa segunda rodada. Ela trouxe 1 ponto baixo, também corrigido. O alto era uma proteção de CSRF que só marca a rota e não recusa JSON em API mínima.
+- Exemplo de C# executado no .NET 11 e no .NET 10, com banco simulado. Dono errado, caminho com .., caminho absoluto, pasta vizinha e nome vazio foram recusados. Executado só em Linux: a recusa de : no Windows não foi testada.
+- Exemplo de Objective-C da v1.12 compilado no Clang 23 com ARC, com substitutos no lugar do Foundation. Não compilado no Xcode nem executado.
+- Caminhos das regras: 29 casos simulados sem falha e nenhuma regressão contra a v1.12. Em sessão real do Claude Code, com regras de corpo reduzido, entraram as esperadas em .c, .hpp, .lua, .sol, .m, .cs, .cshtml, .razor, .csproj e packages.lock.json, e nenhuma em .txt.
+- Não verificado: o comportamento de CSRF foi confirmado por documentação, não por execução. Também não o efeito no código gerado.
+
 ## Edição v1.12 · 01/01/2027
 
 - Guias de Go, Kotlin, Swift, Objective-C, Ruby, C e C++, Lua e Solidity: 231 endereços citados, todos responderam 200.

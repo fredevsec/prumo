@@ -1,6 +1,6 @@
 ---
 paths:
-  - "**/*.{html,htm,jsx,tsx,vue,svelte,astro,ejs,hbs,njk,twig,erb}"
+  - "**/*.{html,htm,jsx,tsx,vue,svelte,astro,ejs,hbs,njk,twig,erb,cshtml,razor}"
   - "**/*.blade.php"
 ---
 # Web

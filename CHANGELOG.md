@@ -1,5 +1,13 @@
 # Histórico de mudanças
 
+## v1.13 · 01/01/2027
+
+- Guia novo de C# com ASP.NET Core em guides/securecode/, escrito para o kit a partir de documentação oficial.
+- A regra web entra em .cshtml e .razor. A de entrega entra em .csproj e nos arquivos de pacote do NuGet.
+- Índice de programação segura e README atualizados para 38 tecnologias. Revisão dos guias a cada três meses, com a próxima em 01/04/2027.
+- Corrigida a volta da v1.10, que apontava para uma cópia nunca publicada.
+- AGENTS.md e travas sem alteração. Para voltar, use o commit 2b7223d.
+
 ## v1.12 · 01/01/2027
 
 - Oito guias novos em guides/securecode/: Go, Kotlin com Ktor, Swift, Objective-C, Ruby com Rails, C e C++, Lua e Solidity. Escritos para o kit a partir de documentação oficial.
@@ -31,7 +39,7 @@
 - Preparado para repositório Git: instruções de cópia sem o histórico do kit e fim de linha LF também para .txt.
 - Kit publicado sob a [licença MIT](LICENSE), com orientação para separar a licença do produto.
 - Banner do repositório em assets/banner.png, usado só no README.
-- Para voltar, use a cópia intacta da v1.9.1 e preserve os documentos preenchidos no produto.
+- O histórico público começa nesta versão, no commit daa3bfa. A v1.9.1 não foi publicada, então não há volta para ela pelo Git.
 
 ## v1.9.1 · 26/12/2026
 
