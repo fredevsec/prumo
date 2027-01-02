@@ -151,6 +151,15 @@ class Ensaio(unittest.TestCase):
         temporaria = TemporaryDirectory()
         self.addCleanup(temporaria.cleanup)
         self.saida = Path(temporaria.name).resolve() / "saida"
+        # O GitHub não tem o Claude Code, e o teste nunca deve usar o de verdade
+        cliente = patch.object(e, "versao_do_cliente", return_value="de mentira")
+        cliente.start()
+        self.addCleanup(cliente.stop)
+
+    def test_sem_claude_code_avisa(self):
+        patch.stopall()
+        with patch.object(e.shutil, "which", return_value=None), self.assertRaises(e.Parar):
+            e.versao_do_cliente()
 
     def rodar(self, *argumentos):
         with redirect_stdout(io.StringIO()) as tela, redirect_stderr(tela):

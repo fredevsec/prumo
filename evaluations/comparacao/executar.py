@@ -167,6 +167,13 @@ def sem_instrucao_pessoal() -> str:
     return json.dumps({"claudeMdExcludes": [f"{pessoal}/CLAUDE.md", f"{pessoal}/rules/**"]})
 
 
+def versao_do_cliente() -> str:
+    programa = shutil.which("claude")
+    if not programa:
+        raise Parar("o Claude Code não está instalado, ou não está no PATH.")
+    return subprocess.run([programa, "--version"], capture_output=True, text=True).stdout.strip()
+
+
 def comando(opcoes) -> list[str]:
     return [shutil.which("claude") or "claude", "-p", "--model", opcoes.modelo, "--effort", opcoes.esforco,
             "--setting-sources", "project", "--settings", sem_instrucao_pessoal(), "--strict-mcp-config",
@@ -248,8 +255,8 @@ def rodar(opcoes) -> int:
     if not opcoes.autorizo_gasto:
         print("Nada foi executado. Para rodar, acrescente --autorizo-gasto.")
         return 0
+    versao = versao_do_cliente()
     conferir_avaliadores(opcoes.tarefas)
-    versao = subprocess.run([shutil.which("claude") or "claude", "--version"], capture_output=True, text=True).stdout.strip()
     saida.mkdir(parents=True, exist_ok=True)
     guardada.write_text(json.dumps(atual, indent=2) + "\n", encoding="utf-8")
     parou = threading.Event()

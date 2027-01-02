@@ -3,11 +3,11 @@
 ## Edição v1.16 · 02/01/2027
 
 - Nenhuma sessão com modelo foi feita na comparação. Ganho do kit continua sem medição.
-- Avaliadores: 21 testes, no Windows com Python 3.13 e Node.js 26. Código certo passa nos 56 casos. Código ingênuo falha em todos os de segurança e qualidade. Soluções certas escritas de outro jeito também passam.
+- Avaliadores: 22 testes, no Windows com Python 3.13 e Node.js 26. Código certo passa nos 56 casos. Código ingênuo falha em todos os de segurança e qualidade. Soluções certas escritas de outro jeito também passam.
 - Isolamento medido no Claude Code 2.1.325, sem resposta do modelo: sem o kit, nenhuma instrução carregada. Com o kit, só as quatro dele. Antes da correção, o CLAUDE.md pessoal entrava nas duas condições.
 - Revisão por outro agente: 5 achados altos, 6 médios e 9 baixos, todos corrigidos e testados onde dava, sem segunda revisão. Os altos: SQLite gravava fora da avaliação, limite da conta virava nota zero, prazo esgotado era sorteado de novo, a regra acusava piora por acaso e soluções certas eram reprovadas.
 - Não verificado: se o modelo consegue ler fora da pasta da tarefa, o formato da resposta quando o limite chega no meio e o gasto real por sessão. A primeira rodada serve para isso.
-- Os testes automáticos da v1.15 passaram no GitHub em Linux com Python 3.9 e 3.15, Windows e macOS. Os da v1.16 ainda não rodaram lá.
+- Os testes automáticos da v1.15 passaram no GitHub em Linux com Python 3.9 e 3.15, Windows e macOS. Os da v1.16 falharam no primeiro envio, porque o executor quebrava sem o Claude Code instalado. Foi corrigido, com teste.
 - Licença própria, sem revisão de advogado. Revisão por outro agente: nenhum achado alto, 3 médios e 7 baixos. Os do texto foram corrigidos. O conteúdo até a v1.15 segue disponível sob a MIT no histórico. O histórico do kit e do SecureCodeAI tem um único autor, fredevsec.
 
 **AGENTS.md nesta edição** — 4682 bytes em UTF-8 com LF.
