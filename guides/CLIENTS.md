@@ -6,11 +6,23 @@ Abra a raiz do projeto em sessão nova. A descoberta começa pela configuração
 
 Não aumente o limite só para carregar guias. Abra o perfil correspondente na tarefa. Em monorepo, teste a raiz e cada subpasta com regras próprias. Reabra a sessão após editar as instruções.
 
+O kit leva as três skills em `.agents/skills/` e o revisor em `.codex/agents/`. São adaptadores curtos, gerados de `.claude/` por `python scripts/prumo.py adaptar`: edite a fonte, nunca a cópia. As diferenças para o Claude Code:
+
+- As regras de `.claude/rules/` não entram sozinhas conforme o arquivo. O Codex chega a elas pelo índice citado no AGENTS.md.
+- As travas de `.claude/settings.json` não valem no Codex. Use o modo de permissão dele.
+- O agente herda a permissão da sessão, e o arquivo dele não muda isso. Para revisão só leitura, abra a sessão em modo só leitura. [Subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents) e [skills](https://learn.chatgpt.com/docs/build-skills)
+
 ## Claude Code
 
 Mantenha o CLAUDE.md fornecido ao lado de AGENTS.md. As duas linhas de importação são relativas. Uma traz o AGENTS.md sem manter duas cópias e a outra traz o [guia de código](OPUS-CLAUDECODE.md), que o Codex não carrega. Abra a pasta que contém o CLAUDE.md, porque a partir da pasta acima ele não entra no início da sessão. Versões com suporte direto (a partir da v2.1.277 segundo a documentação consultada) podem escolher AGENTS.md na ausência de arquivos de projeto CLAUDE.md, .claude/CLAUDE.md ou CLAUDE.local.md na pasta atual e ancestrais. Versão, plugin, exclusões e política gerenciada podem mudar o comportamento. Confira Project instructions em /config quando disponível e arquivos ativos em /memory. Em modo restrito, respeite a política do ambiente.
 
 A recomendação de menos de 200 linhas por CLAUDE.md é orientação de concisão. Não é um limite técnico de AGENTS.md. Importações também consomem contexto. As regras em .claude/rules/securecode/ têm paths e entram ao ler ou editar arquivos cujo caminho corresponde, exceto a de dados, que entra sempre. A de tela, em .claude/rules/interface.md, funciona igual. Não importe todos os perfis. Evite links simbólicos, hooks duplicados e alterações globais. [Memória e importações](https://code.claude.com/docs/en/memory)
+
+## Kit em subpasta
+
+Com o kit em `Prumo/`, o instalador põe na raiz o que cada cliente procura. O passo a passo está no [README](../README.md). Depois dele, faça o ensaio abaixo a partir da raiz do projeto. O `check` compara arquivos, não prova leitura.
+
+Ao ler um arquivo de `Prumo/`, o Claude Code também carregaria o CLAUDE.md e as regras de lá, com caminhos sem ajuste. Por isso o `.claude/settings.json` criado pelo instalador traz `claudeMdExcludes` para eles. As skills de `Prumo/` ainda podem aparecer em dobro. No ensaio, peça para abrir um guia e confira em /memory se `Prumo/CLAUDE.md` ficou de fora.
 
 ## Ensaio de aceitação por cliente
 

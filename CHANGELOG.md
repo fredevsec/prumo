@@ -1,5 +1,13 @@
 # Histórico de mudanças
 
+## v1.15 · 02/01/2027
+
+- Kit em subpasta: scripts/prumo.py liga o kit à raiz do projeto, com simulação, conferência e atualização. Não apaga nem troca arquivo seu, e desfaz se falhar no meio.
+- Codex: as três skills em .agents/skills/ e o revisor em .codex/agents/, gerados de .claude/. Um teste acusa quando a cópia fica diferente da fonte.
+- Testes automáticos do kit no GitHub, em Linux, Windows e macOS, e do painel React. Não rodam na cópia do produto.
+- Testes novos: links entre arquivos, ação do GitHub fixada e registro de revisão preenchido.
+- AGENTS.md só muda a versão, com identificador IUP-115-FIM. Travas sem alteração. Para voltar, use o commit 9e05673.
+
 ## v1.14.1 · 02/01/2027
 
 - Login na prática: a renovação agora é tudo ou nada. Antes, uma falha de gravação gastava o token e a tentativa seguinte encerrava a sessão da pessoa.

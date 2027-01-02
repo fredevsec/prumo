@@ -1,5 +1,16 @@
 # Verificação do kit
 
+## Edição v1.15 · 02/01/2027
+
+- Instalador: 33 testes, no Windows com Python 3.13. Preserva AGENTS.md, CLAUDE.md, .env, docs/, .git e settings.json que já existem, com o fim de linha original. Recusa atalho, pasta fora do projeto, marca quebrada, registro adulterado, arquivo protegido e cópia incompleta do kit. Falha na gravação desfaz tudo, ou diz o que não voltou.
+- Vinte e nove defeitos postos de propósito no instalador foram pegos. Um deles só depois de um teste novo.
+- Claude Code 2.1.325 em projeto fictício, com espaço e acento no caminho e o kit em Prumo/: ao abrir a sessão carregou CLAUDE.md, AGENTS.md, guia de código e regra de dados, medido pelo gancho InstructionsLoaded. Listou as três skills e o revisor. O login da linha de comando estava vencido, então não foram testados: resposta do modelo, regra por caminho de arquivo, uso das skills, recusa do .env e efeito de claudeMdExcludes ao ler um guia.
+- Codex não testado: não há cliente nesta máquina. Formato e pastas seguem a documentação oficial. O TOML do agente foi lido sem erro.
+- Testes automáticos do GitHub: os comandos do painel React passaram aqui, com 34 testes e nenhuma vulnerabilidade conhecida. O fluxo ainda não rodou no GitHub. Linux, macOS, Python 3.9 e 3.15 dependem dele.
+- Revisão por outro agente: nenhum achado alto, 5 médios e 7 baixos, todos corrigidos. Na segunda rodada ele confirmou os 12 e achou 1 médio e 4 baixos criados pelas correções, também corrigidos e testados, sem terceira rodada. O médio: projeto e kit com o mesmo nome de pasta fariam o Claude Code ignorar também as instruções da raiz. Agora o instalador recusa.
+
+**AGENTS.md nesta edição** — 4639 bytes em UTF-8 com LF.
+
 ## Edição v1.14.1 · 02/01/2027
 
 - Correções de um plano de auditoria externa, item por item. Cada defeito foi reproduzido antes, menos o de Solana, conferido por leitura.

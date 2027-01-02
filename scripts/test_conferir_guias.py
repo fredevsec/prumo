@@ -323,6 +323,23 @@ class Kit(unittest.TestCase):
         self.assertEqual(achar("AGENTS.md", r"^# .* · v([0-9.]+)$"), versao)
         self.assertEqual(achar("REVIEW.md", r"^## Edição v([0-9.]+) "), versao)
         self.assertEqual(achar("AGENTS.md", r"IUP-([0-9]+)-FIM"), versao.replace(".", ""))
+        self.assertFalse("@@" in (c.RAIZ / "REVIEW.md").read_text(encoding="utf-8"), "registro por preencher")
+
+    def test_links_entre_arquivos_existem(self):
+        for arquivo in c.RAIZ.rglob("*.md"):
+            if {"node_modules", ".git"} & set(arquivo.parts):
+                continue
+            texto = re.sub(r"```.*?```", "", arquivo.read_text(encoding="utf-8"), flags=re.S)
+            for alvo in re.findall(r"\]\(([^)\s#]+)", texto):
+                if not re.match(r"[a-z]+:", alvo):
+                    self.assertTrue((arquivo.parent / alvo).exists(), f"{arquivo.name} aponta para {alvo}")
+
+    def test_acao_de_terceiro_fixada_pelo_sha(self):
+        fluxo = (c.RAIZ / ".github/workflows/kit.yml").read_text(encoding="utf-8")
+        usos = re.findall(r"uses: (.+)", fluxo)
+        self.assertTrue(usos)
+        for uso in usos:
+            self.assertRegex(uso, r"^[\w-]+/[\w-]+@[0-9a-f]{40} # v[0-9.]+$")
 
 
 if __name__ == "__main__":

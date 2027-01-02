@@ -1,6 +1,6 @@
 ![Prumo: projeto novo já nasce alinhado. Arquitetura, segurança e código para Claude Code e Codex](assets/banner.png)
 
-# Inicializador Universal de Projetos · v1.14.1
+# Inicializador Universal de Projetos · v1.15
 
 Kit em Markdown para sair de uma ideia com uma decisão técnica justificável, um primeiro marco testável e um registro para a próxima sessão. Não requer instalação, conta em nuvem ou linguagem específica.
 
@@ -14,6 +14,24 @@ Kit em Markdown para sair de uma ideia com uma decisão técnica justificável, 
 
 4. Responda pelos números, inclusive com “não sei” ou “não se aplica”. Se não houver dúvidas relevantes, o trabalho segue direto. Veja um [exemplo de conversa](examples/DISCOVERY.md). Leia [SPEC](docs/SPEC.md) e [RESEARCH](docs/RESEARCH.md). Confira o que foi observado e o que ainda depende de prova. Siga para [ARCHITECTURE](docs/ARCHITECTURE.md), [PLAN](docs/PLAN.md) e [STATUS](docs/STATUS.md). Substitua exemplos, preserve os vínculos entre IDs e remova linhas sem uso. Em trabalho pequeno, uma frase por campo relevante basta.
 5. Para retomar, peça “Confira a base e o STATUS, reproduza o último resultado e avance no primeiro marco liberado do PLAN”. Registre no README do produto os comandos realmente testados e o contato de suporte. Preserve este índice se mantiver os perfis.
+
+### Kit dentro de uma subpasta
+
+Prefere o projeto na raiz e o kit numa pasta só dele, como `MeuProjeto/Prumo`? Só copiar não basta: ao abrir a sessão na raiz, o assistente não carrega as regras, as skills nem o agente da subpasta. Rode o instalador na raiz do projeto. Precisa de Python 3.9 ou mais novo e não usa rede. No macOS e no Linux, use `python3`.
+
+```bash
+python Prumo/scripts/prumo.py init --project . --dry-run
+python Prumo/scripts/prumo.py init --project .
+python Prumo/scripts/prumo.py check --project .
+```
+
+- O primeiro só mostra. O segundo liga. O terceiro confere se algo sumiu, mudou ou ficou velho.
+- Nada seu é apagado nem trocado. Se já existe `AGENTS.md` ou `CLAUDE.md`, ele para e avisa. Com `--juntar`, o trecho do kit entra no fim, entre marcas, e o resto fica igual.
+- Se algum arquivo do kit foi editado, ele para e não grava nada. Se a gravação falhar no meio, desfaz.
+- O projeto e a pasta do kit precisam ter nomes diferentes.
+- `.claude/settings.json` seu não muda. O instalador lista o que falta, para você decidir.
+- Para atualizar, troque a pasta do kit e rode o segundo comando de novo. Os documentos preenchidos ficam em `docs/` do projeto, nunca na pasta do kit.
+- Para desligar, apague os arquivos listados em `.prumo/manifest.json`, menos `AGENTS.md` e `CLAUDE.md`, em que só sai o trecho entre as marcas. Depois apague `.prumo/` e, se foi o kit que criou, `.claude/settings.json`.
 
 ## Os dois pilares
 
@@ -64,6 +82,6 @@ Para uma automação local, comece com arquivos fictícios e uma pasta temporár
 ## Manutenção e migração
 
 - As versões anteriores permanecem separadas. A partir da v1.7 os modelos ficam em docs/. Não sobreponha arquivos preenchidos. Compare as versões, preserve regras locais e adapte apenas lacunas em uma cópia autorizada.
-- Para usar Git, crie o repositório local na cópia do produto. Revise o que será versionado, incluindo arquivos ocultos. Não há workflows, remotos ou segredos predefinidos. A única configuração ativa é `.claude/settings.json`, que só restringe o Claude Code. Ela recusa a leitura de arquivos de segredo e pede confirmação para `git push`. A mesma pasta traz regras, três skills e um agente revisor, que são textos de orientação. Confira se a pasta oculta `.claude` veio na cópia. O material de `guides/securecode/` e `.claude/` vindo do SecureCodeAI segue a [licença MIT](guides/securecode/LICENSE.txt). O titular do produto deve decidir os direitos antes de distribuir.
+- Para usar Git, crie o repositório local na cópia do produto. Revise o que será versionado, incluindo arquivos ocultos. Não há remotos ou segredos predefinidos. `.github/workflows/kit.yml` testa o próprio kit e não roda na sua cópia: apague e crie o do produto. A única configuração ativa no assistente é `.claude/settings.json`, que só restringe o Claude Code. Ela recusa a leitura de arquivos de segredo e pede confirmação para `git push`. A mesma pasta traz regras, três skills e um agente revisor, que são textos de orientação. `.agents/` e `.codex/` levam as skills e o revisor ao Codex, gerados a partir dela. Confira se a pasta oculta `.claude` veio na cópia. O material de `guides/securecode/` e `.claude/` vindo do SecureCodeAI segue a [licença MIT](guides/securecode/LICENSE.txt). O titular do produto deve decidir os direitos antes de distribuir.
 - O kit usa a [licença MIT](LICENSE). Ela cobre o kit, não o seu produto. Na cópia, mova esse arquivo para `guides/LICENSE-KIT.txt`, para manter o aviso, e defina a licença do produto.
 - [Mudanças](CHANGELOG.md) · [Revisão e evidências](REVIEW.md) · [Fontes oficiais](guides/SOURCES.md)

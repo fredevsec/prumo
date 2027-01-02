@@ -1,0 +1,55 @@
+# Testes do próprio kit. Não servem ao seu produto: apague na cópia e crie os do produto.
+name: kit
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    if: github.repository == 'fredevsec/prumo'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { so: ubuntu-24.04, python: "3.9" }
+          - { so: ubuntu-24.04, python: "3.15" }
+          - { so: windows-2025, python: "3.13" }
+          - { so: macos-15, python: "3.15" }
+    runs-on: ${{ matrix.so }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover scripts
+
+  painel-react:
+    if: github.repository == 'fredevsec/prumo'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: examples/painel-react
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
+      - run: npm run lint
+      - run: npm run build
+      - run: npm test

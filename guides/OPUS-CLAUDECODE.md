@@ -79,7 +79,7 @@ Use o OWASP Top 10 e o ASVS como referência. A tabela é o mínimo. O detalhe p
 
 - **Esforço.** O padrão do Opus 5.6 no Claude Code é `medium`, adequado a tarefas claras. Use `/effort high` em defeito difícil, segurança ou casos de borda. Reserve `max` para problema que justifique o custo. O nível digitado após `/effort` fica salvo como padrão. Para usar só na sessão, abra `/effort` sem argumento e confirme com `s`. Escrever “pense passo a passo” não substitui o nível de esforço.
 - **Amplitude.** O modelo tende à menor entrega que satisfaz o pedido. Se quer a versão completa, liste estados, bordas e acabamento visual esperados.
-- **Comandos do produto.** Depois de escolher a tecnologia, anote no `CLAUDE.md`, abaixo das importações, os comandos reais de instalação, teste, tipos, lint e build. É a informação mais útil para o assistente se corrigir sozinho.
+- **Comandos do produto.** Depois de escolher a tecnologia, anote no `CLAUDE.md`, abaixo das importações (ou depois de `prumo:fim`, se o kit estiver em subpasta), os comandos reais de instalação, teste, tipos, lint e build. É a informação mais útil para o assistente se corrigir sozinho.
 - **Tamanho.** Instrução longa perde aderência. Procedimento ocasional vai para uma skill e regra de uma só pasta vai para `.claude/rules/` com `paths`.
 
 ### Regra que não admite exceção

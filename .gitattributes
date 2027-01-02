@@ -5,3 +5,6 @@ LICENSE text eol=lf
 *.png binary
 .gitattributes text eol=lf
 .gitignore text eol=lf
+*.py text eol=lf
+*.toml text eol=lf
+*.yml text eol=lf

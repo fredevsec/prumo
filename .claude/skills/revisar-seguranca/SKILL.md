@@ -5,7 +5,7 @@ description: Revisão de segurança do código alterado, com prova para cada ach
 
 # Revisar segurança
 
-Quem revisa não é quem escreveu. No Claude Code, chame o agente `revisor-seguranca`. No Codex, use um subagente ou uma sessão nova. Entregue a ele o objetivo da mudança, a lista de arquivos, o diff completo (com as linhas removidas) e o resultado das ferramentas, sem a sua conclusão. No Claude Code ele só lê: não roda comando nem vê o histórico. Se não der, revise você e diga que não foi independente.
+Quem revisa não é quem escreveu. No Claude Code, chame o agente `revisor-seguranca`. No Codex, abra uma sessão nova em modo só leitura e chame o agente de mesmo nome. Ele herda a permissão da sessão, então numa sessão que grava ele também pode gravar. Entregue a ele o objetivo da mudança, a lista de arquivos, o diff completo (com as linhas removidas) e o resultado das ferramentas, sem a sua conclusão. No Claude Code ele só lê: não roda comando nem vê o histórico. Se não der, revise você e diga que não foi independente.
 
 1. Junte o diff completo, inclusive o que já teve commit na branch, e rode o que o projeto tiver de testes, lint, busca de segredo e auditoria de dependência. Ferramenta que não rodou é dita como não rodada, nunca tratada como aprovação. Ferramenta acha padrão conhecido. Falha de permissão e de regra de negócio é trabalho da revisão.
 2. Para cada entrada nova (rota, formulário, link, mensagem, arquivo), siga o dado até o uso final, de um arquivo a outro.
