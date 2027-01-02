@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Compara a versão coberta por cada guia com a versão atual na fonte oficial.
 
+Diz se a linha coberta ainda é a atual. Não diz se a correção instalada é segura: isso está nos avisos.
 Só lê. Não altera guia, não usa chave e não envia nada além do nome público da tecnologia.
 
     python scripts/conferir_guias.py                 todas (no macOS e no Linux, python3)
     python scripts/conferir_guias.py --so react,go   só estas
     python scripts/conferir_guias.py --json          para o assistente
 
-Saída: 0 em dia, 1 há guia para revisar, 2 alguma fonte não respondeu, 3 erro de uso.
+Saída: 0 tudo na linha atual, 1 há guia para revisar, 2 alguma fonte não respondeu, 3 erro de uso.
 """
 from __future__ import annotations
 
@@ -52,6 +53,9 @@ COM_NOME = {
     "crates": ("https://crates.io/api/v1/crates/{}", r"[a-z0-9_-]+"),
     "github": ("https://github.com/{}/releases/latest", r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+"),
 }
+
+# Só letra, número, hífen e sublinhado. Recusa .., unidade, rede (\\servidor) e barra invertida
+CAMINHO = re.compile(r"([A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.md")
 
 # Onde o assistente pode ler notas e avisos. Fora daqui, o endereço do mapa não é repassado.
 OFICIAIS = {
@@ -201,8 +205,9 @@ def versao_atual(tipo: str, nome: str | None) -> str:
             alvo = urlsplit(destino)
         except ValueError as erro:
             raise Falha("desvio inesperado") from erro
-        achado = re.fullmatch(r"/[^/]+/[^/]+/releases/tag/[A-Za-z-]*?v?([0-9.]+)", alvo.path)
-        if alvo.scheme != "https" or alvo.netloc != "github.com" or not achado:
+        # Projeto renomeado ou transferido também cai aqui, para uma pessoa olhar
+        achado = re.fullmatch(rf"/{re.escape(nome)}/releases/tag/[A-Za-z-]*?v?([0-9.]+)", alvo.path, re.I | re.A)
+        if codigo != 302 or alvo.scheme != "https" or alvo.netloc != "github.com" or alvo.query or alvo.fragment or not achado:
             raise Falha("desvio inesperado")
         versao = achado.group(1)
     elif codigo != 200:
@@ -216,11 +221,16 @@ def versao_atual(tipo: str, nome: str | None) -> str:
     return versao
 
 
-def cabecalho(caminho: Path) -> tuple[date, str]:
+def cabecalho(guia: str) -> tuple[date, str]:
     """Data do guia e o que vem depois dela na mesma linha."""
+    pasta = (RAIZ / "guides").resolve()
     try:
+        # resolve() segue atalho. Abre o endereço já conferido, não o original
+        caminho = (pasta / guia).resolve(strict=True)
+        if not caminho.is_relative_to(pasta) or not caminho.is_file():
+            raise Falha("guia fora da pasta")
         texto = caminho.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as erro:
+    except (OSError, RuntimeError, ValueError) as erro:
         raise Falha("não deu para ler o guia") from erro
     achado = re.search(r"^Conferido em ([0-9]{2})/([0-9]{2})/([0-9]{4})(.*)$", texto, re.M)
     if not achado:
@@ -267,7 +277,7 @@ def ler_mapa() -> dict:
             textos = [nome, item["tipo"], item.get("nome", "-"), item.get("rotulo", "-"), *item["guias"], *item["guias"].values()]
             # Texto do mapa vai para o terminal. Caractere de controle não entra.
             certo = certo and len(item["guias"]) > 0 and all(isinstance(t, str) and t and t.isprintable() for t in textos)
-            certo = certo and not any(".." in guia or guia.startswith("/") or ":" in guia for guia in item["guias"])
+            certo = certo and all(CAMINHO.fullmatch(guia) for guia in item["guias"])
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as erro:
         raise MapaInvalido from erro
     if not certo:
@@ -289,7 +299,7 @@ def conferir(nome: str, item: dict, validade: int, hoje: date) -> list[dict]:
     for guia, coberta in item["guias"].items():
         motivos, falha = [], problema
         try:
-            dia, linha_guia = cabecalho(RAIZ / "guides" / guia)
+            dia, linha_guia = cabecalho(guia)
             # Subir o número no mapa sem mexer no guia seria dar por lido o que ninguém leu
             if item["tipo"] != "manual" and not cita(linha_guia, coberta, item.get("rotulo", "")):
                 raise Falha("o mapa e o guia citam versões diferentes")
@@ -302,7 +312,7 @@ def conferir(nome: str, item: dict, validade: int, hoje: date) -> list[dict]:
                 motivos.append(f"saiu {atual}")
         except Falha as erro:
             falha = falha or str(erro)
-        situacao = "nao_conferido" if falha else "revisar" if motivos else "em_dia"
+        situacao = "nao_conferido" if falha else "revisar" if motivos else "linha_atual"
         linhas.append({
             "tecnologia": nome, "guia": guia, "coberta": coberta, "atual": atual, "situacao": situacao,
             "motivo": falha or ", ".join(motivos) or ("só pela data" if item["tipo"] == "manual" else ""),
@@ -347,11 +357,12 @@ def main(argumentos: list[str] | None = None) -> int:
     if opcoes.json:
         print(json.dumps(linhas, ensure_ascii=False, indent=2))
     else:
-        rotulo = {"revisar": "REVISAR", "nao_conferido": "NÃO CONFERIDO", "em_dia": "em dia"}
+        rotulo = {"revisar": "REVISAR", "nao_conferido": "NÃO CONFERIDO", "linha_atual": "linha atual"}
         for linha in sorted(linhas, key=lambda l: (list(rotulo).index(l["situacao"]), l["guia"])):
             print(f"{rotulo[linha['situacao']]:<14}{linha['guia']:<38}cobre {linha['coberta']:<9}{linha['motivo']}")
         total = {s: sum(l["situacao"] == s for l in linhas) for s in rotulo}
-        print(f"\n{total['revisar']} para revisar, {total['nao_conferido']} não conferidos, {total['em_dia']} em dia.")
+        print(f"\n{total['revisar']} para revisar, {total['nao_conferido']} não conferidos, {total['linha_atual']} na linha atual.")
+        print("Linha atual não prova correção segura. Veja a versão mínima e os avisos de cada guia.")
     situacoes = {linha["situacao"] for linha in linhas}
     return 2 if "nao_conferido" in situacoes else 1 if "revisar" in situacoes else 0
 

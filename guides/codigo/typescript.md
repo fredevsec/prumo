@@ -39,11 +39,12 @@ export function lerCarro(entrada: unknown): Carro {
 }
 
 export function priorizar(carros: readonly Carro[], id: string, limite: number): Resultado {
-  const carro = carros.find((c) => c.id === id)
+  const posicao = carros.findIndex((c) => c.id === id)
+  const carro = carros[posicao]
   if (!carro) return { tipo: 'nao_encontrado' }
   if (carro.prior) return { tipo: 'feito', carros }
   if (carros.filter((c) => c.prior).length >= limite) return { tipo: 'sem_equipe', limite }
-  return { tipo: 'feito', carros: carros.map((c) => (c.id === id ? { ...c, prior: true } : c)) }
+  return { tipo: 'feito', carros: carros.with(posicao, { ...carro, prior: true }) }
 }
 
 export function explicar(r: Resultado): string {
@@ -73,6 +74,10 @@ test('prioriza sem alterar a lista recebida', () => {
 test('recusa com motivo', () => {
   assert.equal(priorizar(fila, '9999', 1).tipo, 'nao_encontrado')
   assert.equal(explicar(priorizar(fila, '2768', 0)), 'As 0 equipes já têm carro.')
+})
+test('id repetido não passa do limite', () => {
+  const r = priorizar([fila[0]!, fila[0]!], '2768', 1)
+  assert.equal(r.tipo === 'feito' && r.carros.filter((c) => c.prior).length, 1)
 })
 test('recusa entrada hostil', () => {
   for (const ruim of [null, [], {}, { id: '27', servico: 1 }, { id: '2768', servico: '30' }, { id: '2768', servico: NaN }])

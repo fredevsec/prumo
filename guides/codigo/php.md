@@ -80,16 +80,17 @@ final class Recusa extends DomainException
  */
 function priorizar(array $carros, string $id, int $limite): array
 {
-    $achados = array_filter($carros, fn (Carro $c): bool => $c->id === $id);
-    $carro = reset($achados);
-    if ($carro === false) {
+    $carros = array_values($carros); // depois de array_filter as chaves têm buraco
+    $posicao = array_search($id, array_column($carros, 'id'), true);
+    if ($posicao === false) {
         throw new Recusa(Motivo::NaoEncontrado);
     }
     $ocupadas = count(array_filter($carros, fn (Carro $c): bool => $c->prior));
-    if (!$carro->prior && $ocupadas >= $limite) {
+    if (!$carros[$posicao]->prior && $ocupadas >= $limite) {
         throw new Recusa(Motivo::SemEquipe);
     }
-    return array_map(fn (Carro $c): Carro => $c->id === $id ? $c->priorizado() : $c, $carros);
+    $carros[$posicao] = $carros[$posicao]->priorizado(); // a função recebe cópia da lista
+    return $carros;
 }
 ```
 
@@ -118,6 +119,10 @@ confere($uma[0]->prior && !$fila[0]->prior, 'prioriza sem alterar a lista recebi
 confere(priorizar($uma, '2768', 1) == $uma, 'repetir não ocupa outra equipe');
 confere(motivo(fn () => priorizar($uma, '3390', 1)) === Motivo::SemEquipe, 'recusa sem equipe');
 confere(motivo(fn () => priorizar($fila, '9999', 1)) === Motivo::NaoEncontrado, 'recusa carro desconhecido');
+$repetida = priorizar([$fila[0], $fila[0]], '2768', 1);
+confere(count(array_filter($repetida, fn (Carro $c): bool => $c->prior)) === 1, 'id repetido não passa do limite');
+$filtrada = array_filter([$fila[0], ...$fila], fn (int $i): bool => $i > 0, ARRAY_FILTER_USE_KEY);
+confere(priorizar($filtrada, '3390', 1)[1]->prior, 'lista filtrada prioriza o carro certo');
 foreach ([null, 'x', [], ['id' => "2768\n", 'servico' => 1], ['id' => 2768, 'servico' => 1], ['id' => '2768', 'servico' => '30']] as $ruim) {
     $recusou = false;
     try {

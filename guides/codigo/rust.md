@@ -74,15 +74,14 @@ impl Carro {
 }
 
 pub fn priorizar(carros: &[Carro], id: &str, limite: usize) -> Result<Vec<Carro>, Recusa> {
-    let carro = carros.iter().find(|c| c.id == id).ok_or(Recusa::NaoEncontrado)?;
-    if !carro.prior && carros.iter().filter(|c| c.prior).count() >= limite {
+    let ocupadas = carros.iter().filter(|c| c.prior).count();
+    let mut novos = carros.to_vec();
+    let carro = novos.iter_mut().find(|c| c.id == id).ok_or(Recusa::NaoEncontrado)?;
+    if !carro.prior && ocupadas >= limite {
         return Err(Recusa::SemEquipe { limite });
     }
-    Ok(carros
-        .iter()
-        .cloned()
-        .map(|c| if c.id == id { Carro { prior: true, ..c } } else { c })
-        .collect())
+    carro.prior = true;
+    Ok(novos)
 }
 ```
 
@@ -109,6 +108,12 @@ mod testes {
         assert_eq!(priorizar(&fila(), "9999", 1), Err(Recusa::NaoEncontrado));
         let erro = priorizar(&fila(), "2768", 0).unwrap_err();
         assert_eq!(erro.to_string(), "as 0 equipes já têm carro");
+    }
+
+    #[test]
+    fn id_repetido_nao_passa_do_limite() {
+        let repetida = [fila()[0].clone(), fila()[0].clone()];
+        assert_eq!(priorizar(&repetida, "2768", 1).unwrap().iter().filter(|c| c.prior()).count(), 1);
     }
 
     #[test]

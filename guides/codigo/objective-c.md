@@ -67,18 +67,18 @@ static NSArray<OFCCarro *> *_Nullable OFCRecusar(OFCErro codigo, NSString *texto
 
 NSArray<OFCCarro *> *_Nullable OFCPriorizar(NSArray<OFCCarro *> *carros, NSString *identificador, NSUInteger limite, NSError **erro) {
     NSUInteger ocupadas = 0;
-    OFCCarro *alvo = nil;
-    for (OFCCarro *carro in carros) {
-        if (carro.prior) ocupadas++;
-        if ([carro.identificador isEqualToString:identificador]) alvo = carro;
+    NSUInteger posicao = NSNotFound;
+    for (NSUInteger i = 0; i < carros.count; i++) {
+        if (carros[i].prior) ocupadas++;
+        if (posicao == NSNotFound && [carros[i].identificador isEqualToString:identificador]) posicao = i;
     }
-    if (!alvo) return OFCRecusar(OFCErroNaoEncontrado, @"Este carro não está na oficina.", erro);
-    if (!alvo.prior && ocupadas >= limite) return OFCRecusar(OFCErroSemEquipe, @"Todas as equipes já têm carro.", erro);
+    if (posicao == NSNotFound) return OFCRecusar(OFCErroNaoEncontrado, @"Este carro não está na oficina.", erro);
+    if (!carros[posicao].prior && ocupadas >= limite) return OFCRecusar(OFCErroSemEquipe, @"Todas as equipes já têm carro.", erro);
 
-    NSMutableArray<OFCCarro *> *novos = [NSMutableArray arrayWithCapacity:carros.count];
-    for (OFCCarro *carro in carros) [novos addObject:carro == alvo ? [carro carroPriorizado] : carro];
+    NSMutableArray<OFCCarro *> *novos = [carros mutableCopy];
+    novos[posicao] = [carros[posicao] carroPriorizado];
     return [novos copy];
 }
 ```
 
-O compilador aceitou a sintaxe e os tipos deste exemplo com um cabeçalho mínimo de teste, mas ele **não foi executado**: faltou um Mac com Foundation. Teste com XCTest antes de reaproveitar.
+A versão anterior deste exemplo passou na conferência de sintaxe e tipos. A função `OFCPriorizar` mudou na v1.14.1 e **não foi compilada nem executada**: faltou um Mac com Foundation. Teste com XCTest antes de reaproveitar, inclusive com identificador repetido.

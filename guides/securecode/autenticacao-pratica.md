@@ -70,26 +70,39 @@ const resumo = (t) => createHash("sha256").update(t).digest("hex");
 
 export function renovar(db, token, agora = Date.now()) {
   const velho = resumo(token);
-  // uma gravação só: dois pedidos ao mesmo tempo não passam juntos
-  const uso = db.prepare(`UPDATE renovacao SET usada_em = ?
-    WHERE resumo = ? AND usada_em IS NULL AND expira_em > ?
-      AND sessao_id IN (SELECT id FROM sessao WHERE encerrada_em IS NULL)
-    RETURNING sessao_id, expira_em`).get(agora, velho, agora);
-  if (!uso) {
-    // já usado: alguém tem uma cópia. Encerra a sessão dos dois
-    db.prepare(`UPDATE sessao SET encerrada_em = ? WHERE encerrada_em IS NULL AND id =
-      (SELECT sessao_id FROM renovacao WHERE resumo = ? AND usada_em IS NOT NULL)`)
-      .run(agora, velho);
-    return null;
-  }
   const novo = randomBytes(32).toString("base64url");
-  // herda o prazo total: renovar não estende a sessão para sempre
-  db.prepare("INSERT INTO renovacao (resumo, sessao_id, expira_em) VALUES (?, ?, ?)")
-    .run(resumo(novo), uso.sessao_id, uso.expira_em);
-  return { token: novo, sessao: uso.sessao_id };
+  // tudo ou nada: se gravar o novo falhar, o antigo continua valendo
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    // dois pedidos ao mesmo tempo não passam juntos, e sessão encerrada não renova
+    const uso = db.prepare(`UPDATE renovacao SET usada_em = ?
+      WHERE resumo = ? AND usada_em IS NULL AND expira_em > ?
+        AND sessao_id IN (SELECT id FROM sessao WHERE encerrada_em IS NULL)
+      RETURNING sessao_id, expira_em`).get(agora, velho, agora);
+    if (uso) {
+      // herda o prazo total: renovar não estende a sessão para sempre
+      db.prepare("INSERT INTO renovacao (resumo, sessao_id, expira_em) VALUES (?, ?, ?)")
+        .run(resumo(novo), uso.sessao_id, uso.expira_em);
+    } else {
+      // já usado: alguém tem uma cópia. Encerra a sessão dos dois
+      db.prepare(`UPDATE sessao SET encerrada_em = ? WHERE encerrada_em IS NULL AND id =
+        (SELECT sessao_id FROM renovacao WHERE resumo = ? AND usada_em IS NOT NULL)`)
+        .run(agora, velho);
+    }
+    // vale também para a recusa: sem gravar, o encerramento se perde
+    db.exec("COMMIT");
+    return uso ? { token: novo, sessao: uso.sessao_id } : null;
+  } catch (erro) {
+    if (db.isTransaction) db.exec("ROLLBACK");
+    throw erro; // não é recusa: nada foi gravado
+  }
 }
 ```
-Duas abas renovando juntas também encerram a sessão. Faça a renovação em um lugar só, no BFF ou com trava no app.
+- `null` é recusa e pede login. No SQLite, erro quer dizer que nada foi gravado, e o token antigo continua valendo. Em banco por rede, a conexão pode cair depois do `COMMIT`: aí o token já foi gasto, e repetir encerra a sessão.
+- Abra o banco com espera: `new DatabaseSync(arquivo, { timeout: 5000 })`. O padrão é zero. Sem isso, pedidos ao mesmo tempo recebem `database is locked`, e o token repetido não é notado.
+- Duas abas renovando juntas encerram a sessão. Faça a renovação em um lugar só, no BFF ou com trava no app.
+- Se a resposta se perder depois de gravada, o app repete o token antigo e a sessão encerra. A pessoa entra de novo. É o preço de detectar a cópia.
+- Testado só no SQLite, com `node:sqlite`. Em outro banco, mantenha as duas gravações na mesma transação e na mesma conexão, e repita o teste.
 
 ## Exemplo: conferir em Python
 ```python

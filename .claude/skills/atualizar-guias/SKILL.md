@@ -16,8 +16,8 @@ python scripts/conferir_guias.py --so react,nodejs --json
 ```
 
 - `revisar`: saiu linha nova ou o guia passou de 90 dias.
-- `nao_conferido`: fonte fora do ar, mapa e guia divergentes ou data errada. Não é "em dia". Descubra o motivo.
-- `em_dia` vale para versão e data, não prova que todo o texto está certo. Os marcados "só pela data" não têm fonte automática: abra as notas.
+- `nao_conferido`: fonte fora do ar, mapa e guia divergentes ou data errada. Não conta como atual. Descubra o motivo.
+- `linha_atual` vale para linha e data. Não prova que o texto está certo nem que a correção instalada é segura. Para isso, compare a versão exata do projeto com os avisos do mapa. Os marcados "só pela data" não têm fonte automática: abra as notas.
 - Sem Python: abra `guides/fontes.json` e confira os endereços à mão.
 
 Mostre a lista e comece pelo que o projeto usa. Depois, segurança antes de construção. Trabalhe em poucos guias por vez.

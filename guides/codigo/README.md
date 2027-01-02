@@ -22,7 +22,7 @@ Versão mais nova que a do guia? Rode `python scripts/conferir_guias.py` e siga 
 
 ## Três camadas, em qualquer linguagem
 
-- **Borda:** recebe texto, arquivo, rede ou banco. Confere formato e limite uma vez e entrega um tipo confiável.
+- **Borda:** recebe texto, arquivo, rede ou banco. Confere formato, limite e ID repetido uma vez e entrega um tipo confiável.
 - **Regra:** decide e calcula com esse tipo. Não conhece rede, banco, relógio nem tela. Recebe o que precisa como argumento.
 - **Montagem:** liga as duas, abre e fecha recurso, lê configuração.
 
@@ -60,7 +60,7 @@ Não crie camada vazia. Programa de cem linhas cabe num arquivo, desde que a reg
 
 ## O exercício comum
 
-Os guias de linguagem resolvem o mesmo caso com os recursos de cada uma: ler um carro vindo de fora, priorizar o conserto com limite de equipes e recusar com motivo próprio. A lista recebida não muda, menos em C, SQL e Solidity, que guardam o estado. Node.js trata de paralelismo com limite. Os exemplos foram executados, menos o de Objective-C, com o registro na [revisão](../../REVIEW.md).
+Os guias de linguagem resolvem o mesmo caso com os recursos de cada uma: ler um carro vindo de fora, priorizar o conserto com limite de equipes e recusar com motivo próprio. A lista recebida não muda, menos em C, SQL e Solidity, que guardam o estado. Node.js trata de paralelismo com limite. Os exemplos foram executados, menos o de Objective-C. O registro está na [revisão](../../REVIEW.md).
 
 ## Sinais de código feito no automático
 

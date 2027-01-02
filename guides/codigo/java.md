@@ -24,7 +24,9 @@ Conferido em 01/01/2027, para Java 21 a 27, com a 25 de suporte longo. [Seguran�
 
 ## Exemplo
 ```java
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 
 record Carro(String id, int servico, boolean prior) {
     Carro {
@@ -47,13 +49,16 @@ final class Oficina {
     private Oficina() {}
 
     static Resultado priorizar(List<Carro> carros, String id, int limite) {
-        var achado = carros.stream().filter(c -> c.id().equals(id)).findFirst();
+        var achado = IntStream.range(0, carros.size()).filter(i -> carros.get(i).id().equals(id)).findFirst();
         if (achado.isEmpty()) return new Resultado.NaoEncontrado(id);
 
+        int i = achado.getAsInt();
         long ocupadas = carros.stream().filter(Carro::prior).count();
-        if (!achado.get().prior() && ocupadas >= limite) return new Resultado.SemEquipe(limite);
+        if (!carros.get(i).prior() && ocupadas >= limite) return new Resultado.SemEquipe(limite);
 
-        return new Resultado.Feito(carros.stream().map(c -> c.id().equals(id) ? c.priorizado() : c).toList());
+        var novos = new ArrayList<>(carros);
+        novos.set(i, carros.get(i).priorizado());
+        return new Resultado.Feito(List.copyOf(novos));
     }
 
     static String explicar(Resultado resultado) {
@@ -80,6 +85,8 @@ class Main {
         confere(Oficina.priorizar(uma.carros(), "2768", 1).equals(uma), "repetir não ocupa outra equipe");
         confere(Oficina.explicar(Oficina.priorizar(uma.carros(), "3390", 1)).equals("As 1 equipes já têm carro."), "recusa sem equipe");
         confere(Oficina.priorizar(fila, "9999", 1) instanceof Resultado.NaoEncontrado, "recusa carro desconhecido");
+        var repetida = (Resultado.Feito) Oficina.priorizar(List.of(fila.getFirst(), fila.getFirst()), "2768", 1);
+        confere(repetida.carros().stream().filter(Carro::prior).count() == 1, "id repetido não passa do limite");
         for (var ruim : new String[] {null, "", "27", "27a8", "2768\n"}) {
             boolean recusou = false;
             try { new Carro(ruim, 1, false); } catch (IllegalArgumentException e) { recusou = true; }

@@ -60,10 +60,10 @@ final class SemEquipe extends Resultado {
 }
 
 Resultado priorizar(List<Carro> carros, String id, int limite) {
-  final carro = carros.where((c) => c.id == id).firstOrNull;
-  if (carro == null) return const NaoEncontrado();
-  if (!carro.prior && carros.where((c) => c.prior).length >= limite) return SemEquipe(limite);
-  return Feito(carros.map((c) => c.id == id ? c.priorizado() : c));
+  final i = carros.indexWhere((c) => c.id == id);
+  if (i < 0) return const NaoEncontrado();
+  if (!carros[i].prior && carros.where((c) => c.prior).length >= limite) return SemEquipe(limite);
+  return Feito([...carros]..[i] = carros[i].priorizado());
 }
 
 String explicar(Resultado resultado) => switch (resultado) {
@@ -95,6 +95,8 @@ void main() {
   confere(priorizar(uma.carros, '2768', 1) is Feito, 'repetir não ocupa outra equipe');
   confere(explicar(priorizar(uma.carros, '3390', 1)) == 'As 1 equipes já têm carro.', 'recusa sem equipe');
   confere(priorizar(fila, '9999', 1) is NaoEncontrado, 'recusa carro desconhecido');
+  final repetida = priorizar([fila[0], fila[0]], '2768', 1) as Feito;
+  confere(repetida.carros.where((c) => c.prior).length == 1, 'id repetido não passa do limite');
   for (final ruim in [
     null,
     <Object>[],

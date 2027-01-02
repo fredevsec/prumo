@@ -55,10 +55,12 @@ public static class Oficina
 {
     public static Resultado Priorizar(IReadOnlyList<Carro> carros, string id, int limite)
     {
-        var carro = carros.FirstOrDefault(c => c.Id == id);
-        if (carro is null) return new Resultado.NaoEncontrado(id);
-        if (!carro.Prior && carros.Count(c => c.Prior) >= limite) return new Resultado.SemEquipe(limite);
-        return new Resultado.Feito([.. carros.Select(c => c.Id == id ? c with { Prior = true } : c)]);
+        Carro[] novos = [.. carros];
+        var i = Array.FindIndex(novos, c => c.Id == id);
+        if (i < 0) return new Resultado.NaoEncontrado(id);
+        if (!novos[i].Prior && novos.Count(c => c.Prior) >= limite) return new Resultado.SemEquipe(limite);
+        novos[i] = novos[i] with { Prior = true };
+        return new Resultado.Feito(novos);
     }
 
     public static string Explicar(Resultado resultado) => resultado switch
@@ -88,6 +90,8 @@ public static class Programa
         Confere(Oficina.Priorizar(uma.Carros, "2768", 1) is Resultado.Feito, "repetir não ocupa outra equipe");
         Confere(Oficina.Explicar(Oficina.Priorizar(uma.Carros, "3390", 1)) == "As 1 equipes já têm carro.", "recusa sem equipe");
         Confere(Oficina.Priorizar(fila, "9999", 1) is Resultado.NaoEncontrado, "recusa carro desconhecido");
+        var repetida = (Resultado.Feito)Oficina.Priorizar([fila[0], fila[0]], "2768", 1);
+        Confere(repetida.Carros.Count(c => c.Prior) == 1, "id repetido não passa do limite");
         foreach (var ruim in new[] { null, "", "27", "27a8", "٢٧٦٨" })
         {
             var recusou = false;

@@ -61,12 +61,14 @@ def ler_carro(entrada: object) -> Carro:
 
 
 def priorizar(carros: Sequence[Carro], id_: str, limite: int) -> list[Carro]:
-    carro = next((c for c in carros if c.id == id_), None)
-    if carro is None:
+    posicao = next((i for i, c in enumerate(carros) if c.id == id_), None)
+    if posicao is None:
         raise NaoEncontrado("Este carro não está na oficina.")
-    if not carro.prior and sum(c.prior for c in carros) >= limite:
+    if not carros[posicao].prior and sum(c.prior for c in carros) >= limite:
         raise SemEquipe(f"As {limite} equipes já têm carro.")
-    return [replace(c, prior=True) if c.id == id_ else c for c in carros]
+    novos = list(carros)
+    novos[posicao] = replace(novos[posicao], prior=True)
+    return novos
 ```
 
 ```python teste
@@ -89,6 +91,9 @@ class Priorizar(unittest.TestCase):
     def test_repetir_nao_ocupa_outra_equipe(self):
         uma = priorizar(self.fila, "2768", 1)
         self.assertEqual(priorizar(uma, "2768", 1), uma)
+
+    def test_id_repetido_nao_passa_do_limite(self):
+        self.assertEqual(sum(c.prior for c in priorizar(self.fila[:1] * 2, "2768", 1)), 1)
 
     def test_recusa_entrada_hostil(self):
         for ruim in (None, [], {}, {"id": "27", "servico": 1}, {"id": "٢٧٦٨", "servico": 1},

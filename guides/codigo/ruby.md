@@ -47,10 +47,10 @@ module Oficina
   end
 
   def self.priorizar(carros, id:, limite:)
-    carro = carros.find { |c| c.id == id } or raise NaoEncontrado
-    raise SemEquipe, limite if !carro.prior && carros.count(&:prior) >= limite
+    i = carros.index { |c| c.id == id } or raise NaoEncontrado
+    raise SemEquipe, limite if !carros[i].prior && carros.count(&:prior) >= limite
 
-    carros.map { |c| c.id == id ? c.with(prior: true) : c }
+    carros.dup.tap { |novos| novos[i] = novos[i].with(prior: true) }
   end
 end
 ```
@@ -75,6 +75,8 @@ confere(uma[0].prior && !fila[0].prior, "prioriza sem alterar a lista recebida")
 confere(Oficina.priorizar(uma, id: "2768", limite: 1) == uma, "repetir não ocupa outra equipe")
 confere(recusa(Oficina::SemEquipe) { Oficina.priorizar(uma, id: "3390", limite: 1) }, "recusa sem equipe")
 confere(recusa(Oficina::NaoEncontrado) { Oficina.priorizar(fila, id: "9999", limite: 1) }, "recusa carro desconhecido")
+repetida = Oficina.priorizar([fila[0], fila[0]], id: "2768", limite: 1)
+confere(repetida.count(&:prior) == 1, "id repetido não passa do limite")
 [nil, [], {}, { id: "2768\n", servico: 1 }, { id: "x\n2768", servico: 1 }, { id: "2768", servico: "30" }, { id: "2768", servico: 0 }].each do |ruim|
   confere(recusa(ArgumentError) { Carro.ler(ruim) }, "recusa entrada hostil")
 end

@@ -45,9 +45,10 @@ sealed interface Resultado {
 }
 
 fun priorizar(carros: List<Carro>, id: IdCarro, limite: Int): Resultado {
-    val carro = carros.find { it.id == id } ?: return Resultado.NaoEncontrado
-    if (!carro.prior && carros.count { it.prior } >= limite) return Resultado.SemEquipe(limite)
-    return Resultado.Feito(carros.map { if (it.id == id) it.copy(prior = true) else it })
+    val i = carros.indexOfFirst { it.id == id }
+    if (i < 0) return Resultado.NaoEncontrado
+    if (!carros[i].prior && carros.count { it.prior } >= limite) return Resultado.SemEquipe(limite)
+    return Resultado.Feito(carros.toMutableList().also { it[i] = it[i].copy(prior = true) })
 }
 
 fun explicar(resultado: Resultado): String = when (resultado) {
@@ -71,6 +72,8 @@ fun main() {
     confere(priorizar(uma.carros, a, 1) == uma, "repetir não ocupa outra equipe")
     confere(explicar(priorizar(uma.carros, b, 1)) == "As 1 equipes já têm carro.", "recusa sem equipe")
     confere(priorizar(fila, outro, 1) == Resultado.NaoEncontrado, "recusa carro desconhecido")
+    val repetida = priorizar(listOf(fila[0], fila[0]), a, 1) as Resultado.Feito
+    confere(repetida.carros.count { it.prior } == 1, "id repetido não passa do limite")
     for (ruim in listOf(null, "", "27", "27a8", "2768\n")) confere(IdCarro.ler(ruim) == null, "recusa id hostil")
     confere(runCatching { Carro(a, 0) }.exceptionOrNull() is IllegalArgumentException, "recusa serviço zero")
 }

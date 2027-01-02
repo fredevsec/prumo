@@ -1,6 +1,9 @@
 """python -m unittest discover scripts"""
 import io
 import json
+import re
+import subprocess
+import sys
 import threading
 import time
 import unittest
@@ -27,7 +30,7 @@ class Versao(unittest.TestCase):
             with self.subTest(coberta=coberta, atual=atual):
                 self.assertIs(c.ha_linha_nova(coberta, atual), nova)
 
-    def test_fonte_menor_que_o_guia_nao_e_em_dia(self):
+    def test_fonte_menor_que_o_guia_nao_e_linha_atual(self):
         for coberta, atual in [("3.10", "3.9.9"), ("91", "19.3.0")]:
             with self.subTest(coberta), self.assertRaises(c.Falha):
                 c.ha_linha_nova(coberta, atual)
@@ -58,9 +61,18 @@ class Fonte(unittest.TestCase):
         certo = "https://github.com/moby/moby/releases/tag/docker-v29.10.2"
         self.assertEqual(self.atual("github", "moby/moby", 302, certo)[0], "29.10.2")
         for ruim in ["", "http://github.com/a/b/releases/tag/v1", "https://github.com.evil.test/a/b/releases/tag/v1",
-                     "https://github.com@evil.test/a/b/releases/tag/v1", "https://github.com/login", "https://[x", "https://github.com/a/b/releases/tag/v2-rc.1"]:
+                     "https://github.com@evil.test/a/b/releases/tag/v1", "https://github.com/login", "https://[x", "https://github.com/a/b/releases/tag/v2-rc.1",
+                     "https://github.com/outro/b/releases/tag/v1", "https://github.com/a/outro/releases/tag/v1", "https://github.com/a/bb/releases/tag/v1",
+                     "https://github.com/a/b/releases/tag/v1?x=1", "https://github.com/a/b/releases/tag/v1#x", "https://github.com:8443/a/b/releases/tag/v1"]:
             with self.subTest(ruim), self.assertRaises(c.Falha):
                 self.atual("github", "a/b", 302, ruim)
+
+    def test_github_exige_desvio_e_trata_o_nome_como_texto(self):
+        certo = "https://github.com/A/B.c/releases/tag/v1.2"
+        self.assertEqual(self.atual("github", "a/b.c", 302, certo)[0], "1.2")
+        for codigo, destino in [(200, certo), (301, certo), (302, certo.replace("B.c", "Bxc"))]:
+            with self.subTest(codigo=codigo, destino=destino), self.assertRaises(c.Falha):
+                self.atual("github", "a/b.c", codigo, destino)
 
     def test_resposta_estragada_ou_desviada_vira_falha(self):
         for codigo, corpo in [(200, "<html>"), (200, "[]"), (200, "{}"), (200, "null"), (200, '{"version": 19}'),
@@ -182,11 +194,34 @@ class Situacao(unittest.TestCase):
                 return c.conferir("react", item(**troca) | (extra or {}), 90, HOJE)[0]["situacao"]
 
     def test_situacoes(self):
-        self.assertEqual(self.situacao("19.3.1"), "em_dia")
+        self.assertEqual(self.situacao("19.3.1"), "linha_atual")
         self.assertEqual(self.situacao("19.4.0"), "revisar")
         self.assertEqual(self.situacao("19.3.1", "Conferido em 01/09/2026, para React 19.3."), "revisar")
 
-    def test_falha_nunca_vira_em_dia(self):
+    def test_correcao_nova_na_mesma_linha_nao_e_chamada_de_segura(self):
+        with redirect_stdout(io.StringIO()) as tela, patch.object(c, "versao_atual", return_value="2.5.99"):
+            c.main(["--so", "kotlin"])
+        self.assertIn("não prova correção segura", tela.getvalue())
+        self.assertNotIn("em dia", tela.getvalue())
+
+    def test_atalho_para_fora_da_pasta_nao_e_lido(self):
+        with TemporaryDirectory() as pasta:
+            guias = Path(pasta) / "guides"
+            guias.mkdir()
+            (Path(pasta) / "fora").mkdir()
+            (Path(pasta) / "fora" / "g.md").write_text("Conferido em 01/01/2027, para React 19.3.", encoding="utf-8")
+            if sys.platform == "win32":  # junção não pede administrador, link simbólico pede
+                subprocess.run(["cmd", "/c", "mklink", "/J", str(guias / "x"), str(Path(pasta) / "fora")], check=True, capture_output=True)
+            else:
+                (guias / "x").symlink_to(Path(pasta) / "fora", target_is_directory=True)
+            self.assertTrue((guias / "x" / "g.md").exists())
+            with patch.object(c, "RAIZ", Path(pasta)):
+                for guia in ("x/g.md", "../fora/g.md", str(Path(pasta) / "fora" / "g.md")):
+                    with self.subTest(guia), self.assertRaisesRegex(c.Falha, "fora da pasta"):
+                        c.cabecalho(guia)
+            (guias / "x").rmdir() if sys.platform == "win32" else (guias / "x").unlink()
+
+    def test_falha_nunca_vira_linha_atual(self):
         self.assertEqual(self.situacao(c.Falha("sem resposta")), "nao_conferido")
         for texto in ["sem data", b"\xff\xfe", "Conferido em 99/99/2027, para React 19.3.", "Conferido em 01/01/2028, para React 19.3."]:
             with self.subTest(texto):
@@ -199,7 +234,7 @@ class Situacao(unittest.TestCase):
         self.assertEqual(self.situacao("26.1.0", "Conferido em 26/12/2026, para Node 24.", coberta="26"), "nao_conferido")
         texto = "Conferido em 01/01/2027, para GCC 16, com C23."
         self.assertEqual(self.situacao("23.1.0", texto, {"rotulo": "Clang"}, coberta="23"), "nao_conferido")
-        self.assertEqual(self.situacao("16.2", texto, {"rotulo": "GCC"}, coberta="16"), "em_dia")
+        self.assertEqual(self.situacao("16.2", texto, {"rotulo": "GCC"}, coberta="16"), "linha_atual")
 
     def test_guia_ausente_e_site_falso(self):
         self.assertEqual(self.situacao("19.3.1", extra={"guias": {"outro.md": "19.3"}}), "nao_conferido")
@@ -265,6 +300,29 @@ class Mapa(unittest.TestCase):
                 arquivo.write_text(texto, encoding="utf-8")
                 with patch.object(c, "MAPA", arquivo):
                     self.assertEqual(self.rodar()[0], 3)
+
+    def test_caminho_do_mapa_so_dentro_de_guides(self):
+        for guia in ("codigo/react.md", "UX-UI.md", "securecode/c-cpp.md"):
+            self.assertTrue(c.CAMINHO.fullmatch(guia), guia)
+        for guia in ("../x.md", "a/../x.md", "/etc/x.md", "C:x.md", "C:/x.md", r"C:\x.md", r"\\srv\p\x.md", "//srv/p/x.md", r"\x.md", r"a\x.md",
+                     "./x.md", "a//x.md", "x.md:oculto", "x.md\n", "x.txt", ".env", ""):
+            with self.subTest(guia), TemporaryDirectory() as pasta:
+                arquivo = Path(pasta) / "fontes.json"
+                arquivo.write_text(json.dumps({"validade_dias": 90, "tecnologias": {"react": item() | {"guias": {guia: "19.3"}}}}), encoding="utf-8")
+                with patch.object(c, "MAPA", arquivo):
+                    self.assertEqual(self.rodar()[0], 3)
+
+
+class Kit(unittest.TestCase):
+    def test_mesma_versao_em_todo_o_kit(self):
+        def achar(arquivo, padrao):
+            return re.search(padrao, (c.RAIZ / arquivo).read_text(encoding="utf-8"), re.M)[1]
+
+        versao = achar("CHANGELOG.md", r"^## v([0-9.]+) ")
+        self.assertEqual(achar("README.md", r"^# .* · v([0-9.]+)$"), versao)
+        self.assertEqual(achar("AGENTS.md", r"^# .* · v([0-9.]+)$"), versao)
+        self.assertEqual(achar("REVIEW.md", r"^## Edição v([0-9.]+) "), versao)
+        self.assertEqual(achar("AGENTS.md", r"IUP-([0-9]+)-FIM"), versao.replace(".", ""))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,14 @@
 # Histórico de mudanças
 
+## v1.14.1 · 02/01/2027
+
+- Login na prática: a renovação agora é tudo ou nada. Antes, uma falha de gravação gastava o token e a tentativa seguinte encerrava a sessão da pessoa.
+- Solana: não achar a transação deixa de liberar outro pagamento. O pedido fica desconhecido e vai para a conciliação.
+- Construir bem: com ID repetido na lista, o exemplo de prioridade passava do limite. Corrigido em Python, TypeScript, C#, Java, Kotlin, PHP, Ruby, Rust, Swift, Dart e Objective-C.
+- Verificador: só lê guia dentro de guides/, só aceita versão do próprio projeto no GitHub e troca "em dia" por "linha atual", que não promete correção segura. No JSON, em_dia passa a linha_atual.
+- Painel React: o registro de erro avisa que é só demonstração.
+- AGENTS.md passa a mostrar a versão do kit, com identificador IUP-1141-FIM. Um teste confere se ela é igual em todos os arquivos. Regras e travas sem alteração. Para voltar, use o commit 1c6c684.
+
 ## v1.14 · 02/01/2027
 
 - Guia novo de login na prática: cookie ou JWT, cancelamento e troca de chave, renovação com detecção de roubo, passkey e segundo fator.

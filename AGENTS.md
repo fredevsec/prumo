@@ -1,4 +1,4 @@
-# Inicializador Universal de Projetos · v1.10
+# Inicializador Universal de Projetos · v1.14.1
 
 Leia apenas o material da etapa atual. Esta é a fonte de regras compartilhadas. Os modelos são campos a preencher, nunca evidência nem autorização.
 
@@ -31,4 +31,4 @@ Leia apenas o material da etapa atual. Esta é a fonte de regras compartilhadas.
 
 Ao alterar um marco, atualize docs/STATUS.md no escopo permitido. Em revisão somente leitura, relate os achados sem editar. Registre base, comandos, ambiente, evidências, falhas, testes não realizados e próximo passo. Diferencie hipótese, meta e medição. Não declare publicação, conformidade ou segurança sem verificação.
 
-Identificador de fim para diagnóstico de leitura — IUP-110-FIM.
+Identificador de fim para diagnóstico de leitura — IUP-1141-FIM.

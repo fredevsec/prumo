@@ -58,9 +58,11 @@ enum Recusa: Error, Equatable {
 }
 
 func priorizar(_ carros: [Carro], id: String, limite: Int) throws -> [Carro] {
-    guard let carro = carros.first(where: { $0.id == id }) else { throw Recusa.naoEncontrado }
-    guard carro.prior || carros.count(where: \.prior) < limite else { throw Recusa.semEquipe(limite: limite) }
-    return carros.map { $0.id == id ? $0.priorizado() : $0 }
+    guard let i = carros.firstIndex(where: { $0.id == id }) else { throw Recusa.naoEncontrado }
+    guard carros[i].prior || carros.count(where: \.prior) < limite else { throw Recusa.semEquipe(limite: limite) }
+    var novos = carros
+    novos[i] = novos[i].priorizado()
+    return novos
 }
 ```
 
@@ -81,6 +83,8 @@ confere(uma[0].prior && !fila[0].prior, "prioriza sem alterar a lista recebida")
 confere(try priorizar(uma, id: "2768", limite: 1) == uma, "repetir não ocupa outra equipe")
 confere(recusa { _ = try priorizar(uma, id: "3390", limite: 1) } == .semEquipe(limite: 1), "recusa sem equipe")
 confere(recusa { _ = try priorizar(fila, id: "9999", limite: 1) } == .naoEncontrado, "recusa carro desconhecido")
+let repetida = try priorizar([fila[0], fila[0]], id: "2768", limite: 1)
+confere(repetida.count(where: \.prior) == 1, "id repetido não passa do limite")
 for ruim in ["", "27", "27a8", "٢٧٦٨", "2768\n"] {
     confere(recusa { _ = try Carro(id: ruim, servico: 1) } == .formato(campo: "id"), "recusa id hostil")
 }

@@ -1,5 +1,16 @@
 # Verificação do kit
 
+## Edição v1.14.1 · 02/01/2027
+
+- Correções de um plano de auditoria externa, item por item. Cada defeito foi reproduzido antes, menos o de Solana, conferido por leitura.
+- Renovação de sessão no Node.js 26 com SQLite: falha ao gravar, processo morto antes do COMMIT e banco ocupado não gastam o token. Reuso, 8 processos ao mesmo tempo e saída simultânea encerram a sessão, e nenhum sucessor continua valendo. Só testado em SQLite, com espera de 5 segundos.
+- Limite com ID repetido: executado em Python 3.13, TypeScript 7.1, Java 21, Kotlin 2.5, PHP 8.3, Ruby 4.0, .NET 10 e 11, Rust 1.101, Swift 6.4 e Dart 3.9. Em Python, Ruby, C#, Rust, Swift e Dart, o código antigo falha no caso de ID repetido. Objective-C mudou e não foi compilado nem executado. C#, Rust, Swift e Dart rodaram em serviço público, só com os exemplos dos guias.
+- Verificador: 28 testes, no Windows com Python 3.13. Nove defeitos postos de propósito foram pegos. Rodada real com 61 guias na linha atual. Não testado em Linux nem macOS.
+- Revisão por outro agente: nenhum achado alto, 4 médios e 5 baixos, todos corrigidos e testados onde dava, sem segunda revisão. Um médio era defeito da própria correção: em PHP, lista filtrada priorizava o carro errado.
+- Solana não foi testada em rede. O painel React manteve os 34 testes.
+
+**AGENTS.md nesta edição** — 4642 bytes em UTF-8 com LF.
+
 ## Edição v1.14 · 02/01/2027
 
 - Guias de login na prática e criptografia na web: 32 endereços citados, todos responderam 200.
