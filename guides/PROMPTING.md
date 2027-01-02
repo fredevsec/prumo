@@ -16,6 +16,8 @@ Inclua resultado, contexto útil, restrições e evidência de conclusão. Os ex
 
 ## Atualizar os guias
 
+Para quem mantém o kit ou tem autorização para alterar. Os demais baixam a versão nova.
+
 > Atualize os guias das tecnologias deste projeto. Rode scripts/conferir_guias.py, leia as notas oficiais das versões que faltam, ajuste construção e segurança juntas e teste os exemplos. Mostre a diferença e o que ficou sem prova. Não faça commit.
 
 ## Revisar sem editar

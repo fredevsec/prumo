@@ -6,7 +6,7 @@ Abra a raiz do projeto em sessão nova. A descoberta começa pela configuração
 
 Não aumente o limite só para carregar guias. Abra o perfil correspondente na tarefa. Em monorepo, teste a raiz e cada subpasta com regras próprias. Reabra a sessão após editar as instruções.
 
-O kit leva as três skills em `.agents/skills/` e o revisor em `.codex/agents/`. São adaptadores curtos, gerados de `.claude/` por `python scripts/prumo.py adaptar`: edite a fonte, nunca a cópia. As diferenças para o Claude Code:
+O kit leva as três skills em `.agents/skills/` e o revisor em `.codex/agents/`. São adaptadores curtos, gerados de `.claude/` por `python scripts/prumo.py adaptar`: quem mantém o kit edita a fonte, nunca a cópia. As diferenças para o Claude Code:
 
 - As regras de `.claude/rules/` não entram sozinhas conforme o arquivo. O Codex chega a elas pelo índice citado no AGENTS.md.
 - As travas de `.claude/settings.json` não valem no Codex. Use o modo de permissão dele.

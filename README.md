@@ -1,6 +1,6 @@
 ![Prumo: projeto novo já nasce alinhado. Arquitetura, segurança e código para Claude Code e Codex](assets/banner.png)
 
-# Inicializador Universal de Projetos · v1.15
+# Inicializador Universal de Projetos · v1.16
 
 Kit em Markdown para sair de uma ideia com uma decisão técnica justificável, um primeiro marco testável e um registro para a próxima sessão. Não requer instalação, conta em nuvem ou linguagem específica.
 
@@ -48,7 +48,7 @@ Os guias envelhecem. Para saber quais, rode o verificador, que só lê fontes of
 python scripts/conferir_guias.py
 ```
 
-Para atualizar, peça ao assistente “atualize os guias”. Ele segue o [roteiro](.claude/skills/atualizar-guias/SKILL.md): lê as notas oficiais, ajusta os dois pilares, testa os exemplos e mostra a diferença para você aprovar.
+Para receber guias novos, baixe a versão atual do kit. Quem mantém o kit, ou tem autorização para alterar, pede ao assistente “atualize os guias”. Ele segue o [roteiro](.claude/skills/atualizar-guias/SKILL.md): lê as notas oficiais, ajusta os dois pilares, testa os exemplos e mostra a diferença para você aprovar.
 
 ## Ajustar o assistente quando necessário
 
@@ -59,7 +59,7 @@ O fluxo de descoberta permanece o mesmo. Escolha o guia conforme a tarefa. Estes
 - **Construir bem** — [18 guias, de React às linguagens de servidor, aplicativo e dado](guides/codigo/README.md): estrutura, tipos, erros, concorrência e teste, com exemplo executável e um [painel em React](examples/painel-react/README.md).
 - **Telas e painéis** — [guia de UX e UI](guides/UX-UI.md) com processo, sinais de cara de IA, painéis, estados e acessibilidade, e um [painel de exemplo](examples/painel/index.html) para abrir no navegador.
 - **Pedido** — [exemplos prontos](guides/PROMPTING.md), [contexto por tarefa](guides/CONTEXT.md) e [calibração do esforço](guides/REASONING.md).
-- **Avaliação** — [oito cenários sintéticos](evaluations/SCENARIOS.md) e [comparação controlada](evaluations/BENCHMARKS.md).
+- **Avaliação** — [oito cenários sintéticos](evaluations/SCENARIOS.md), [comparação de redações](evaluations/BENCHMARKS.md) e [comparação com e sem o kit](evaluations/comparacao/README.md), preparada e ainda não medida.
 
 ## Escolha por necessidade
 
@@ -82,6 +82,6 @@ Para uma automação local, comece com arquivos fictícios e uma pasta temporár
 ## Manutenção e migração
 
 - As versões anteriores permanecem separadas. A partir da v1.7 os modelos ficam em docs/. Não sobreponha arquivos preenchidos. Compare as versões, preserve regras locais e adapte apenas lacunas em uma cópia autorizada.
-- Para usar Git, crie o repositório local na cópia do produto. Revise o que será versionado, incluindo arquivos ocultos. Não há remotos ou segredos predefinidos. `.github/workflows/kit.yml` testa o próprio kit e não roda na sua cópia: apague e crie o do produto. A única configuração ativa no assistente é `.claude/settings.json`, que só restringe o Claude Code. Ela recusa a leitura de arquivos de segredo e pede confirmação para `git push`. A mesma pasta traz regras, três skills e um agente revisor, que são textos de orientação. `.agents/` e `.codex/` levam as skills e o revisor ao Codex, gerados a partir dela. Confira se a pasta oculta `.claude` veio na cópia. O material de `guides/securecode/` e `.claude/` vindo do SecureCodeAI segue a [licença MIT](guides/securecode/LICENSE.txt). O titular do produto deve decidir os direitos antes de distribuir.
-- O kit usa a [licença MIT](LICENSE). Ela cobre o kit, não o seu produto. Na cópia, mova esse arquivo para `guides/LICENSE-KIT.txt`, para manter o aviso, e defina a licença do produto.
+- Para usar Git, crie o repositório local na cópia do produto. Revise o que será versionado, incluindo arquivos ocultos. Não há remotos ou segredos predefinidos. `.github/workflows/kit.yml` testa o próprio kit e não roda na sua cópia: apague e crie o do produto. A única configuração ativa no assistente é `.claude/settings.json`, que só restringe o Claude Code. Ela recusa a leitura de arquivos de segredo e pede confirmação para `git push`. A mesma pasta traz regras, três skills e um agente revisor, que são textos de orientação. `.agents/` e `.codex/` levam as skills e o revisor ao Codex, gerados a partir dela. Confira se a pasta oculta `.claude` veio na cópia. O material de `guides/securecode/` e `.claude/` vindo do SecureCodeAI segue a mesma [licença do kit](https://github.com/fredevsec/prumo/blob/main/LICENSE). O titular do produto deve decidir os direitos antes de distribuir.
+- Use de graça, inclusive em projeto comercial. Para alterar o kit, distribuir versão alterada ou vender, peça autorização por issue. Não é permitido apresentar o kit como seu. Preencher modelos e acrescentar regras do seu projeto pode. Veja a [licença](https://github.com/fredevsec/prumo/blob/main/LICENSE). Ela cobre o kit, não o seu produto. Na cópia, mova esse arquivo para `guides/LICENSE-KIT.txt`, para manter o aviso, e defina a licença do produto.
 - [Mudanças](CHANGELOG.md) · [Revisão e evidências](REVIEW.md) · [Fontes oficiais](guides/SOURCES.md)

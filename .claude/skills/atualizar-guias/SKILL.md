@@ -7,6 +7,8 @@ description: Atualiza os guias de construção e de segurança pelas fontes ofic
 
 O verificador aponta o que envelheceu. Você lê a fonte oficial, atualiza e prova. A pessoa aprova. Nada entra sozinho.
 
+A [licença](https://github.com/fredevsec/prumo/blob/main/LICENSE) só deixa alterar o kit com autorização de fredevsec. Antes de editar, pergunte se a pessoa mantém o kit ou tem essa autorização. Sem isso, só confira e indique a versão nova do kit.
+
 ## 1. Conferir
 
 Rode na raiz do kit, com Python 3.9 ou mais novo. No macOS e no Linux o comando costuma ser `python3`. Use `--so` para limitar ao que o projeto usa.

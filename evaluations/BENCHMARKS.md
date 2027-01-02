@@ -1,5 +1,7 @@
 # Protocolo de comparação de prompts
 
+Para medir o kit inteiro contra nenhum kit, com nota automática, use a [comparação com e sem o kit](comparacao/README.md). Este protocolo serve para comparar duas redações.
+
 **Estado inicial** — nenhuma rodada executada. Os resultados abaixo são campos de registro.
 
 ## Comparação controlada

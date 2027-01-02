@@ -1,5 +1,12 @@
 # Histórico de mudanças
 
+## v1.16 · 02/01/2027
+
+- Comparação com e sem o kit em evaluations/comparacao/: seis tarefas, 56 casos com nota automática, regra de decisão escrita antes de medir e executor que só gasta com autorização. Nenhuma rodada com modelo foi feita.
+- Os testes automáticos conferem se os avaliadores aceitam código certo e acusam código ruim.
+- Licença nova: uso livre, inclusive comercial. Alterar, distribuir versão alterada ou vender pede autorização. Não é permitido apresentar o kit como seu. Cópias recebidas até a v1.15 seguem na MIT.
+- AGENTS.md avisa que mudar os guias do kit exige autorização e passa ao identificador IUP-116-FIM. Travas sem alteração. Para voltar, use o commit 2020836.
+
 ## v1.15 · 02/01/2027
 
 - Kit em subpasta: scripts/prumo.py liga o kit à raiz do projeto, com simulação, conferência e atualização. Não apaga nem troca arquivo seu, e desfaz se falhar no meio.
@@ -67,7 +74,7 @@
 - Os programas, ganchos, fluxo de CI, regras do Opengrep e a tradução do ASVS do SecureCodeAI não foram incorporados. Nada novo executa sozinho e o .claude/settings.json não mudou.
 - AGENTS.md aponta para o índice antes de escrever código e passa ao identificador IUP-110-FIM. O guia do Claude passa a OPUS-CC-2-FIM.
 - Preparado para repositório Git: instruções de cópia sem o histórico do kit e fim de linha LF também para .txt.
-- Kit publicado sob a [licença MIT](LICENSE), com orientação para separar a licença do produto.
+- Kit publicado sob a [licença MIT](https://github.com/fredevsec/prumo/blob/2020836/LICENSE), com orientação para separar a licença do produto.
 - Banner do repositório em assets/banner.png, usado só no README.
 - O histórico público começa nesta versão, no commit daa3bfa. A v1.9.1 não foi publicada, então não há volta para ela pelo Git.
 

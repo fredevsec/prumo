@@ -34,7 +34,7 @@ Conferido em 01/01/2027, para as linhas 0.8.39 e 0.9.0 do compilador e OpenZeppe
 
 ## Exemplo
 ```solidity
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: UNLICENSED
 pragma solidity 0.8.39;
 import {ReentrancyGuardTransient} from "@openzeppelin/contracts/utils/ReentrancyGuardTransient.sol";
 contract Cofre is ReentrancyGuardTransient {

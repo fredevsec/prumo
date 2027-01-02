@@ -1,4 +1,4 @@
-# Inicializador Universal de Projetos · v1.15
+# Inicializador Universal de Projetos · v1.16
 
 Leia apenas o material da etapa atual. Esta é a fonte de regras compartilhadas. Os modelos são campos a preencher, nunca evidência nem autorização.
 
@@ -21,7 +21,7 @@ Leia apenas o material da etapa atual. Esta é a fonte de regras compartilhadas.
 
 - Antes de escrever código, leia em [guides/securecode/README.md](guides/securecode/README.md) quais regras de área e guias de tecnologia se aplicam e abra só esses.
 - Para código novo ou refatoração, leia também o guia da linguagem em [guides/codigo/README.md](guides/codigo/README.md). Construção bem estruturada e segurança valem juntas.
-- Se o projeto usa versão mais nova que a do guia, ou se ele pode estar velho, confira com `python scripts/conferir_guias.py --so <tecnologia>` e leia as notas oficiais antes de codar. Siga a [atualização dos guias](.claude/skills/atualizar-guias/SKILL.md).
+- Se o projeto usa versão mais nova que a do guia, ou se ele pode estar velho, confira com `python scripts/conferir_guias.py --so <tecnologia>` e leia as notas oficiais antes de codar. Para mudar os guias do kit, siga a [atualização](.claude/skills/atualizar-guias/SKILL.md), que exige autorização.
 - Antes de criar ou refazer tela ou painel, leia [guides/UX-UI.md](guides/UX-UI.md).
 - Confira sugestões contra evidências. Corrija o que estiver errado e explique decisões relevantes. Em tarefas longas, comunique o plano e mudanças de direção.
 - Se um método falhar, tente outra abordagem autorizada. Conclua as partes independentes e relate os limites. Não troque o resultado pedido sem consultar o usuário.
@@ -31,4 +31,4 @@ Leia apenas o material da etapa atual. Esta é a fonte de regras compartilhadas.
 
 Ao alterar um marco, atualize docs/STATUS.md no escopo permitido. Em revisão somente leitura, relate os achados sem editar. Registre base, comandos, ambiente, evidências, falhas, testes não realizados e próximo passo. Diferencie hipótese, meta e medição. Não declare publicação, conformidade ou segurança sem verificação.
 
-Identificador de fim para diagnóstico de leitura — IUP-115-FIM.
+Identificador de fim para diagnóstico de leitura — IUP-116-FIM.

@@ -1,21 +1,64 @@
-MIT License
+LICENÇA DE USO DO PRUMO
+Versão 1.0, de 2 de janeiro de 2027
 
-Copyright (c) 2026 fredevsec
+Copyright (c) 2026-2027 fredevsec. Todos os direitos reservados.
+Projeto oficial: https://github.com/fredevsec/prumo
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+"Kit" é o conteúdo deste repositório. "Titular" é fredevsec. "Produto" é o que
+você cria com a ajuda do Kit.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. O QUE VOCÊ PODE FAZER, DE GRAÇA
+   a) Usar o Kit em projetos pessoais, de estudo ou comerciais.
+   b) Copiar o Kit para os seus projetos e compartilhar essas cópias, sem
+      alteração e com esta licença junto.
+   c) Configurar o Kit para o seu Produto: preencher os modelos, usar o
+      instalador, ajustar as configurações, acrescentar regras e comandos do
+      seu projeto, mover esta licença de pasta e remover partes que não usa.
+      Você pode publicar e distribuir o Kit assim configurado junto do seu
+      Produto, com esta licença. Publicar só o Kit configurado, sem Produto,
+      é distribuir versão alterada.
+   d) Usar e adaptar os trechos de código de exemplo dentro do seu Produto.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. O QUE PRECISA DE AUTORIZAÇÃO ESCRITA DO TITULAR
+   a) Alterar, traduzir ou adaptar os textos, regras, guias, skills, programas
+      ou imagens do Kit, fora do que o item 1 permite.
+   b) Publicar ou distribuir versão alterada, ou kit derivado deste.
+   c) Vender, alugar ou sublicenciar o Kit, sozinho ou como parte principal de
+      outra oferta.
+
+3. O QUE NÃO É PERMITIDO
+   a) Apresentar o Kit como seu, ou registrar a autoria dele em seu nome.
+   b) Remover ou esconder o nome do Titular, esta licença ou o endereço do
+      projeto oficial.
+
+4. O SEU PRODUTO É SEU
+   O Titular não tem direito sobre o Produto, o código gerado nem os documentos
+   que você preencher. Esta licença cobre só o Kit.
+
+5. COMO PEDIR AUTORIZAÇÃO
+   Abra uma issue no projeto oficial dizendo o que quer mudar e para quê. Só
+   vale autorização escrita do Titular. Falta de resposta não é autorização.
+
+6. DESCUMPRIMENTO
+   Quem descumprir perde os direitos desta licença até corrigir. O Titular pode
+   buscar as medidas previstas em lei.
+
+7. SEM GARANTIA
+   O Kit é fornecido como está, sem garantia de funcionamento, segurança ou
+   adequação a um fim. No limite permitido em lei, o Titular não responde por
+   danos do uso do Kit.
+
+8. OUTROS DIREITOS
+   Esta licença não reduz direitos que a lei garante, nem os que os termos do
+   GitHub dão a quem usa a plataforma. Cópias obtidas antes, sob a licença MIT,
+   seguem a licença com que foram recebidas. Vale a lei brasileira.
+
+---
+Summary in English. The Portuguese text prevails. You may use and share
+unmodified copies of this kit for free, including commercially, keeping this
+license and credit. You may also configure it for your own project (fill in
+templates, adjust settings, add your own rules, remove unused parts) and adapt
+its code examples inside your product. Any other modification or translation,
+distributing modified versions, and selling, renting or sublicensing the kit
+require prior written permission from fredevsec. You may not claim it as your
+own. What you build with it is yours.

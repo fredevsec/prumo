@@ -26,7 +26,7 @@ Contrato publicado não se corrige como site. Escreva menos, teste mais e peça 
 
 ## Exemplo
 ```solidity
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: UNLICENSED
 pragma solidity 0.9.0;
 
 /// @title Fila de conserto com limite de equipes
